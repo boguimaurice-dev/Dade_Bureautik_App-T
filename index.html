@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="DBApp transforme vos fichiers Excel et CSV en mini-applications web interactives.">
+  <title>DBApp Studio — Vos fichiers deviennent des applications</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --navy-2: #183650;
+      --ink: #1c2d41;
+      --muted: #748297;
+      --soft: #f3f6fa;
+      --line: #e7edf3;
+      --cyan: #22c7d9;
+      --cyan-dark: #1098a9;
+      --white: #ffffff;
+      --green: #27a883;
+      --shadow: 0 18px 54px rgba(26, 48, 75, .08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f7f9fc;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(34,199,217,.32); outline-offset: 2px; }
+    .app-shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 20;
+      width: 248px; display: flex; flex-direction: column;
+      padding: 25px 16px 18px; background: #fff; border-right: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px 27px; color: var(--navy); text-decoration: none; }
+    .brand-mark { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 12px; color: white; background: var(--navy); box-shadow: 0 7px 18px rgba(16,36,58,.16); }
+    .brand-name { font-size: 18px; line-height: 1; font-weight: 800; letter-spacing: -.7px; }
+    .brand-name span { color: #19b8cb; }
+    .brand-sub { display: block; margin-top: 5px; color: #8392a4; font-size: 8px; letter-spacing: 1.65px; font-weight: 800; }
+    .workspace-switch { display: flex; align-items: center; gap: 10px; padding: 11px 10px; margin: 0 2px 25px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfe; }
+    .workspace-avatar { width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center; border-radius: 9px; color: #177f90; background: #dff8fa; font-size: 12px; font-weight: 800; }
+    .workspace-label { min-width: 0; flex: 1; }
+    .workspace-label strong { display: block; overflow: hidden; color: #2a3b50; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .workspace-label small { display: block; margin-top: 3px; color: #8b99a9; font-size: 10px; }
+    .sidebar-section { padding: 0 11px 9px; color: #9ba7b5; font-size: 9px; letter-spacing: 1.35px; font-weight: 800; text-transform: uppercase; }
+    .side-nav { display: grid; gap: 5px; }
+    .nav-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; color: #718093; text-align: left; font-size: 12px; font-weight: 650; transition: background .18s ease, color .18s ease; }
+    .nav-item svg { color: #9ba7b5; }
+    .nav-item:hover { background: #f4f7fa; color: var(--navy); }
+    .nav-item.active { background: #e8f8fa; color: #118b9b; }
+    .nav-item.active svg { color: #17aabd; }
+    .nav-badge { margin-left: auto; padding: 3px 6px; border-radius: 6px; background: #f0f3f7; color: #9ba7b5; font-size: 8px; font-weight: 800; }
+    .sidebar-spacer { flex: 1; }
+    .sidebar-tip { position: relative; overflow: hidden; margin: 15px 3px 16px; padding: 15px 14px; border-radius: 14px; color: white; background: linear-gradient(145deg, #142b43, #204864); }
+    .sidebar-tip:after { content: ""; position: absolute; width: 95px; height: 95px; top: -42px; right: -30px; border: 1px solid rgba(65,219,229,.35); border-radius: 50%; box-shadow: 0 0 0 14px rgba(65,219,229,.06), 0 0 0 29px rgba(65,219,229,.04); }
+    .sidebar-tip .tip-label { color: #59dce5; font-size: 9px; letter-spacing: 1px; font-weight: 800; text-transform: uppercase; }
+    .sidebar-tip strong { display: block; max-width: 150px; margin-top: 8px; font-size: 12px; line-height: 1.5; }
+    .sidebar-tip button { position: relative; z-index: 1; margin-top: 12px; padding: 0; border: 0; background: none; color: white; font-size: 10px; font-weight: 750; }
+    .sidebar-tip button:hover { color: #75edf0; }
+    .sidebar-footer { display: flex; align-items: center; gap: 10px; padding: 12px 8px 0; border-top: 1px solid var(--line); }
+    .user-avatar { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #d5eef1; color: #167c8b; font-size: 11px; font-weight: 800; }
+    .user-label { min-width: 0; flex: 1; }
+    .user-label strong { display: block; color: #35465a; font-size: 11px; }
+    .user-label small { display: block; margin-top: 3px; color: #99a5b2; font-size: 9px; }
+    .main-wrap { min-height: 100vh; margin-left: 248px; }
+    .topbar { height: 67px; display: flex; align-items: center; justify-content: space-between; padding: 0 38px; border-bottom: 1px solid #ebeff4; background: rgba(255,255,255,.8); }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 13px; }
+    .crumb { color: #8492a3; font-size: 11px; }
+    .crumb strong { color: #475a70; font-weight: 700; }
+    .crumb-sep { margin: 0 7px; color: #c2cbd5; }
+    .topbar-right { gap: 16px; }
+    .topbar-label { color: #8693a2; font-size: 10px; }
+    .topbar-avatar { width: 31px; height: 31px; display: grid; place-items: center; border: 2px solid white; border-radius: 50%; background: #d9f5f5; color: #147c88; box-shadow: 0 0 0 1px #dce8ec; font-size: 10px; font-weight: 800; }
+    .mobile-menu, .mobile-brand { display: none; }
+    .screen { width: min(1430px, 100%); margin: 0 auto; padding: 37px 42px 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #7d8ca0; font-size: 9px; letter-spacing: 1.35px; font-weight: 800; text-transform: uppercase; }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: #21c39b; box-shadow: 0 0 0 3px rgba(33,195,155,.12); }
+    .welcome-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 25px; }
+    .welcome-head h1 { margin: 12px 0 9px; color: #122941; font-size: clamp(30px, 3.3vw, 44px); letter-spacing: -1.9px; line-height: 1.08; font-weight: 760; }
+    .welcome-head h1 span { color: #1eb4c5; }
+    .welcome-head p { max-width: 650px; margin: 0; color: #728196; font-size: 13px; line-height: 1.7; }
+    .text-button { display: inline-flex; align-items: center; gap: 8px; padding: 9px 0; border: 0; background: transparent; color: #52677d; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .text-button:hover { color: #0d9bad; }
+    .creation-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(250px, .8fr); gap: 18px; align-items: stretch; }
+    .upload-card, .journey-card, .recent-card, .feature-strip { border: 1px solid #e7edf3; border-radius: var(--radius); background: white; box-shadow: 0 10px 34px rgba(33,53,79,.035); }
+    .upload-card { padding: 23px; }
+    .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .card-heading h2 { margin: 7px 0 5px; color: #1d3249; font-size: 17px; letter-spacing: -.45px; }
+    .card-heading p { margin: 0; color: #8b98a8; font-size: 11px; line-height: 1.55; }
+    .card-icon { width: 39px; height: 39px; display: grid; flex: 0 0 39px; place-items: center; border-radius: 12px; background: #e7f9fa; color: #13a2b2; }
+    .dropzone { min-height: 226px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 23px 20px; border: 1.5px dashed #cbd9e4; border-radius: 15px; background: linear-gradient(180deg, #fbfdff, #f8fbfd); text-align: center; transition: .2s ease; }
+    .dropzone:hover, .dropzone.drag-over { border-color: #31bdca; background: #f0fbfc; }
+    .upload-symbol { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 13px; border: 1px solid #d9eff1; border-radius: 16px; background: white; color: #19aabd; box-shadow: 0 7px 18px rgba(29,155,171,.08); }
+    .dropzone h3 { margin: 0; color: #30445a; font-size: 14px; font-weight: 720; }
+    .dropzone p { margin: 7px 0 15px; color: #8b98a7; font-size: 10px; }
+    .button-row { display: flex; align-items: center; justify-content: center; gap: 9px; flex-wrap: wrap; }
+    .btn { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid transparent; border-radius: 9px; font-size: 10px; font-weight: 760; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--navy); color: white; box-shadow: 0 6px 14px rgba(16,36,58,.14); }
+    .btn-primary:hover { background: #1b3a57; }
+    .btn-cyan { background: #20bbca; color: #fff; box-shadow: 0 6px 16px rgba(32,187,202,.2); }
+    .btn-cyan:hover { background: #11a4b4; }
+    .btn-light { border-color: #dce6ed; background: white; color: #50647a; }
+    .btn-light:hover { border-color: #b8dfe2; background: #f8fcfd; }
+    .btn-quiet { min-height: 34px; padding: 0 11px; border-color: #e3eaf0; background: #fff; color: #66778b; }
+    .btn-quiet:hover { color: #148e9d; border-color: #bee6e9; }
+    .drop-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 13px; color: #9aa6b3; font-size: 9px; }
+    .drop-foot span { display: inline-flex; align-items: center; gap: 6px; }
+    .drop-foot svg { color: #8ba2b2; }
+    .divider { display: flex; align-items: center; gap: 10px; margin: 14px 0 12px; color: #a5b0bb; font-size: 9px; }
+    .divider:before, .divider:after { content: ""; height: 1px; flex: 1; background: #edf1f5; }
+    .demo-link { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; color: #168e9d; font-size: 10px; font-weight: 750; }
+    .demo-link:hover { color: #0b6f7d; }
+    .journey-card { position: relative; overflow: hidden; padding: 22px 21px; background: linear-gradient(150deg, #10243a 3%, #183a53 100%); color: white; box-shadow: 0 14px 35px rgba(16,36,58,.13); }
+    .journey-card:before { content: ""; position: absolute; width: 230px; height: 230px; top: -145px; right: -100px; border: 1px solid rgba(64,211,225,.24); border-radius: 50%; box-shadow: 0 0 0 18px rgba(64,211,225,.035), 0 0 0 36px rgba(64,211,225,.025); }
+    .journey-card .eyebrow { position: relative; z-index: 1; color: #7fdde5; }
+    .journey-card h2 { position: relative; z-index: 1; max-width: 240px; margin: 10px 0 18px; font-size: 19px; letter-spacing: -.55px; line-height: 1.27; }
+    .steps { position: relative; z-index: 1; display: grid; gap: 2px; }
+    .step { display: grid; grid-template-columns: 25px 1fr; gap: 10px; padding: 9px 0; }
+    .step-num { width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid rgba(91,219,229,.35); border-radius: 8px; color: #56d8e2; font-size: 9px; font-weight: 800; }
+    .step strong { display: block; color: #f2fbff; font-size: 10px; font-weight: 720; }
+    .step small { display: block; margin-top: 4px; color: #b3c4d0; font-size: 9px; line-height: 1.45; }
+    .journey-note { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(220,240,245,.13); color: #a8becb; font-size: 9px; line-height: 1.5; }
+    .journey-note svg { flex: 0 0 auto; margin-top: 1px; color: #60d9df; }
+    .below-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(250px, .6fr); gap: 18px; margin-top: 19px; }
+    .recent-card { padding: 18px 20px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+    .section-head h2 { margin: 0; color: #263b52; font-size: 13px; letter-spacing: -.2px; }
+    .section-head p { margin: 4px 0 0; color: #95a1af; font-size: 9px; }
+    .count-pill { padding: 5px 8px; border-radius: 20px; background: #f0f5f8; color: #8291a1; font-size: 9px; font-weight: 700; }
+    .demo-project { display: grid; grid-template-columns: 39px minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 12px 11px; border: 1px solid #edf1f5; border-radius: 12px; transition: border .15s ease, background .15s ease; }
+    .demo-project:hover { border-color: #c5e9eb; background: #fbfefe; }
+    .project-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: #2099a6; background: #e7f8f8; }
+    .project-info strong { display: block; color: #35495e; font-size: 10px; }
+    .project-info small { display: block; margin-top: 4px; color: #97a3b0; font-size: 9px; }
+    .demo-project .btn { min-height: 32px; }
+    .feature-strip { display: flex; flex-direction: column; justify-content: center; padding: 18px 20px; }
+    .feature-strip h3 { margin: 0 0 11px; color: #30445a; font-size: 11px; }
+    .feature-points { display: grid; gap: 9px; }
+    .feature-point { display: flex; align-items: center; gap: 8px; color: #7b8a9c; font-size: 9px; }
+    .feature-point svg { color: #20ad9a; flex: 0 0 auto; }
+    .hidden { display: none !important; }
+
+    /* Builder */
+    .builder-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .back-link { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: transparent; color: #8090a0; font-size: 10px; font-weight: 700; }
+    .back-link:hover { color: #1498a7; }
+    .builder-title { margin-top: 13px; }
+    .builder-title h1 { margin: 0; color: #142b43; font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -1.1px; }
+    .title-edit { width: min(680px, 72vw); padding: 0; border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; color: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit; }
+    .title-edit:hover, .title-edit:focus { border-bottom-color: #c7d9e1; outline: none; }
+    .builder-title p { margin: 7px 0 0; color: #8492a3; font-size: 11px; line-height: 1.6; }
+    .builder-actions { display: flex; align-items: center; gap: 8px; padding-top: 27px; }
+    .builder-meta { display: flex; align-items: center; gap: 7px; margin-top: 10px; color: #8290a1; font-size: 9px; }
+    .builder-meta .meta-dot { width: 5px; height: 5px; border-radius: 50%; background: #28bd9a; }
+    .builder-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 10px 12px; border: 1px solid #e7edf2; border-radius: 13px; background: #fff; box-shadow: 0 6px 20px rgba(34,52,78,.025); }
+    .sheet-select-wrap { display: flex; align-items: center; gap: 8px; color: #8391a1; font-size: 9px; white-space: nowrap; }
+    .sheet-select-wrap select { max-width: 170px; padding: 7px 27px 7px 9px; border: 1px solid #e5ebf0; border-radius: 8px; color: #43566b; background: #fff; font-size: 10px; }
+    .tab-list { display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px; background: #f2f5f8; }
+    .tab-button { padding: 8px 12px; border: 0; border-radius: 7px; background: transparent; color: #7d8c9d; font-size: 9px; font-weight: 720; }
+    .tab-button.active { color: #1e394f; background: white; box-shadow: 0 2px 6px rgba(30,50,74,.07); }
+    .toolbar-status { display: flex; align-items: center; gap: 6px; color: #8896a5; font-size: 9px; white-space: nowrap; }
+    .toolbar-status .auto-dot { width: 6px; height: 6px; border-radius: 50%; background: #30bfa0; }
+    .privacy-banner { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 13px; padding: 10px 12px; border: 1px solid #dceef0; border-radius: 10px; background: #f3fbfc; color: #6f8792; font-size: 9px; line-height: 1.5; }
+    .privacy-banner svg { flex: 0 0 auto; margin-top: 1px; color: #1ca2aa; }
+    .preview-frame { padding: 13px; border: 1px solid #e4eaf0; border-radius: 17px; background: #edf2f6; }
+    .preview-chrome { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 1px 4px 12px; color: #93a0ae; font-size: 8px; letter-spacing: .6px; font-weight: 750; text-transform: uppercase; }
+    .chrome-left { display: flex; align-items: center; gap: 7px; }
+    .chrome-dots { display: flex; gap: 3px; }
+    .chrome-dots span { width: 5px; height: 5px; border-radius: 50%; background: #c8d2db; }
+    .generated-app { min-height: 470px; overflow: hidden; border: 1px solid #e6ecf1; border-radius: 13px; background: #f9fbfd; box-shadow: 0 8px 24px rgba(32,52,74,.05); }
+    .generated-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 21px; border-bottom: 1px solid #edf1f5; background: white; }
+    .gen-brand { display: flex; align-items: center; gap: 9px; color: #273c52; font-size: 10px; font-weight: 800; }
+    .gen-brand-mark { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 8px; color: white; background: var(--navy); }
+    .gen-top-right { display: flex; align-items: center; gap: 10px; }
+    .mini-badge { padding: 5px 7px; border-radius: 6px; color: #168c96; background: #e9f8f8; font-size: 8px; font-weight: 800; letter-spacing: .35px; text-transform: uppercase; }
+    .generated-content { padding: 23px 24px 28px; }
+    .gen-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 19px; }
+    .gen-eyebrow { color: #98a4b0; font-size: 8px; letter-spacing: 1.15px; font-weight: 800; text-transform: uppercase; }
+    .gen-title-row h2 { margin: 7px 0 5px; color: #172f48; font-size: 23px; letter-spacing: -.8px; }
+    .gen-title-row p { max-width: 620px; margin: 0; color: #8997a6; font-size: 10px; line-height: 1.55; }
+    .app-status { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid #e3edf0; border-radius: 8px; background: #fff; color: #82909c; font-size: 8px; white-space: nowrap; }
+    .app-status i { width: 5px; height: 5px; border-radius: 50%; background: #2cbb92; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; margin-bottom: 12px; }
+    .kpi-card { min-width: 0; padding: 14px 15px; border: 1px solid #e8edf2; border-radius: 12px; background: #fff; }
+    .kpi-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #8795a4; font-size: 9px; }
+    .kpi-icon { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; color: var(--accent, #1eb9c7); background: color-mix(in srgb, var(--accent, #1eb9c7) 11%, white); }
+    .kpi-value { display: block; overflow: hidden; margin-top: 11px; color: #1a334a; font-size: clamp(17px,2vw,22px); font-weight: 780; letter-spacing: -.7px; text-overflow: ellipsis; white-space: nowrap; }
+    .kpi-note { display: block; margin-top: 4px; color: #a0aab5; font-size: 8px; }
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(230px,.8fr); gap: 12px; margin-bottom: 12px; }
+    .data-card { min-width: 0; padding: 15px 16px; border: 1px solid #e8edf2; border-radius: 12px; background: #fff; }
+    .data-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .data-card-head h3 { margin: 0; color: #2a4056; font-size: 10px; font-weight: 750; }
+    .data-card-head p { margin: 4px 0 0; color: #9aa5b1; font-size: 8px; }
+    .chart-filter-hint { color: #a3aeb9; font-size: 8px; }
+    .bar-list { display: grid; gap: 11px; }
+    .bar-row { width: 100%; display: grid; grid-template-columns: minmax(64px,.7fr) minmax(60px,1.5fr) auto; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; text-align: left; }
+    .bar-label { overflow: hidden; color: #637589; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 7px; overflow: hidden; border-radius: 8px; background: #f0f3f6; }
+    .bar-fill { height: 100%; min-width: 4px; border-radius: inherit; background: var(--accent, #20bbca); transition: width .3s ease; }
+    .bar-row:hover .bar-fill { filter: saturate(1.2) brightness(.95); }
+    .bar-row.selected .bar-label { color: #108c9b; font-weight: 800; }
+    .bar-value { color: #64768a; font-size: 8px; font-weight: 700; text-align: right; white-space: nowrap; }
+    .empty-chart { padding: 21px 10px; color: #9ba8b5; text-align: center; font-size: 9px; }
+    .insight-list { display: grid; gap: 10px; }
+    .insight-row { display: flex; align-items: center; gap: 9px; }
+    .insight-icon { width: 26px; height: 26px; display: grid; flex: 0 0 26px; place-items: center; border-radius: 8px; color: #169ba7; background: #eafaFA; }
+    .insight-text { min-width: 0; flex: 1; }
+    .insight-text strong { display: block; overflow: hidden; color: #516479; font-size: 8px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .insight-text small { display: block; margin-top: 3px; color: #9ba7b2; font-size: 8px; }
+    .insight-value { color: #40576c; font-size: 9px; font-weight: 800; }
+    .table-card { padding: 0; overflow: hidden; border: 1px solid #e8edf2; border-radius: 12px; background: #fff; }
+    .table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; border-bottom: 1px solid #edf1f5; }
+    .table-heading h3 { margin: 0; color: #30465b; font-size: 10px; }
+    .table-heading small { display: block; margin-top: 3px; color: #99a5b1; font-size: 8px; }
+    .table-tools { display: flex; align-items: center; gap: 7px; }
+    .search-wrap { position: relative; }
+    .search-wrap svg { position: absolute; top: 50%; left: 9px; transform: translateY(-50%); color: #a1acb8; }
+    .search-wrap input { width: 152px; height: 30px; padding: 0 9px 0 28px; border: 1px solid #e7edf1; border-radius: 8px; background: #fbfcfd; color: #4f6173; font-size: 8px; }
+    .filter-select { max-width: 145px; height: 30px; padding: 0 22px 0 8px; border: 1px solid #e7edf1; border-radius: 8px; background: #fbfcfd; color: #6a7b8c; font-size: 8px; }
+    .table-scroll { overflow: auto; max-height: 235px; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th { position: sticky; top: 0; z-index: 1; padding: 9px 13px; background: #fbfcfd; color: #92a0ad; font-size: 8px; text-align: left; font-weight: 750; }
+    td { max-width: 220px; overflow: hidden; padding: 9px 13px; border-top: 1px solid #f0f3f6; color: #5d6f82; font-size: 8px; text-overflow: ellipsis; }
+    tr:hover td { background: #fcfefe; }
+    .status-pill { display: inline-block; padding: 4px 7px; border-radius: 6px; color: #538878; background: #e8f6ef; font-size: 7px; font-weight: 750; }
+    .table-empty { padding: 22px; color: #97a4b1; text-align: center; font-size: 9px; }
+    .table-footer { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; border-top: 1px solid #edf1f5; color: #9aa6b2; font-size: 8px; }
+    .structure-layout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(260px,.6fr); gap: 13px; }
+    .structure-card { padding: 18px; border: 1px solid #e7edf2; border-radius: 13px; background: #fff; }
+    .structure-card h3 { margin: 0; color: #2d4259; font-size: 12px; }
+    .structure-card > p { margin: 6px 0 14px; color: #8c99a8; font-size: 9px; line-height: 1.5; }
+    .field-list { display: grid; gap: 7px; }
+    .field-row { display: grid; grid-template-columns: minmax(0,1fr) 95px minmax(70px,.7fr); align-items: center; gap: 10px; padding: 10px; border: 1px solid #edf1f4; border-radius: 9px; }
+    .field-name { min-width: 0; display: flex; align-items: center; gap: 8px; color: #475d71; font-size: 9px; font-weight: 700; }
+    .field-index { width: 19px; height: 19px; display: grid; flex: 0 0 19px; place-items: center; border-radius: 6px; background: #f0f4f7; color: #8c9aa8; font-size: 8px; }
+    .field-type { justify-self: start; padding: 5px 7px; border-radius: 6px; background: #f2f6f8; color: #7b8d9d; font-size: 8px; }
+    .field-sample { overflow: hidden; color: #9ba7b2; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+    .type-chip { background: #eef9fa; color: #178e9a; }
+    .detection-card { background: linear-gradient(145deg,#10243a,#1c4058); color: white; }
+    .detection-card h3 { color: white; }
+    .detection-card > p { color: #b4c4cf; }
+    .detection-type { display: flex; align-items: center; gap: 11px; margin: 14px 0; padding: 12px; border: 1px solid rgba(214,240,245,.14); border-radius: 10px; background: rgba(255,255,255,.04); }
+    .detection-type-icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; color: #6be0e3; background: rgba(53,204,214,.14); }
+    .detection-type strong { display: block; color: #f4fcff; font-size: 10px; }
+    .detection-type small { display: block; margin-top: 4px; color: #aec1cc; font-size: 8px; }
+    .detection-stat { display: flex; justify-content: space-between; gap: 8px; padding: 8px 1px; border-bottom: 1px solid rgba(235,248,250,.1); color: #b2c2cc; font-size: 8px; }
+    .detection-stat:last-child { border-bottom: 0; }
+    .detection-stat strong { color: white; font-size: 8px; }
+    .palette-row { display: flex; align-items: center; gap: 8px; margin-top: 13px; }
+    .swatch { width: 22px; height: 22px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #dfe6eb; }
+    .swatch.active { box-shadow: 0 0 0 2px #24b8c8; }
+    .swatch-label { margin-right: 3px; color: #8795a4; font-size: 8px; }
+    .data-tab-card { padding: 0; overflow: hidden; border: 1px solid #e7edf2; border-radius: 13px; background: #fff; }
+    .data-tab-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 17px; border-bottom: 1px solid #edf1f4; }
+    .data-tab-head h3 { margin: 0; color: #2b4157; font-size: 12px; }
+    .data-tab-head p { margin: 4px 0 0; color: #91a0ad; font-size: 9px; }
+    .data-warning { margin: 12px 15px 0; padding: 9px 11px; border-radius: 8px; background: #f7f9fb; color: #8292a1; font-size: 8px; }
+    .data-table-scroll { max-height: 560px; overflow: auto; }
+    .data-table-scroll th { padding: 11px 13px; }
+    .data-table-scroll td { padding: 10px 13px; }
+    .form-layout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(245px,.6fr); gap: 13px; }
+    .form-card { padding: 19px; border: 1px solid #e6edf2; border-radius: 13px; background: white; }
+    .form-card h3 { margin: 0; color: #2a4056; font-size: 13px; }
+    .form-card .form-desc { margin: 6px 0 16px; color: #91a0ae; font-size: 9px; line-height: 1.5; }
+    .dynamic-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .form-field { display: grid; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { color: #53687c; font-size: 9px; font-weight: 700; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #e5ebf0; border-radius: 8px; background: #fbfcfd; color: #405469; font-size: 9px; }
+    .form-field textarea { min-height: 68px; resize: vertical; }
+    .form-submit-row { display: flex; justify-content: flex-end; grid-column: 1 / -1; margin-top: 4px; }
+    .form-summary { padding: 17px; border: 1px solid #e4edf0; border-radius: 13px; background: #f3fbfc; }
+    .form-summary h3 { margin: 0 0 10px; color: #345164; font-size: 11px; }
+    .summary-big { color: #183950; font-size: 28px; font-weight: 780; letter-spacing: -1px; }
+    .form-summary p { margin: 4px 0 15px; color: #8298a3; font-size: 9px; line-height: 1.55; }
+    .summary-note { display: flex; gap: 7px; padding-top: 12px; border-top: 1px solid #deedef; color: #7d969d; font-size: 8px; line-height: 1.5; }
+    .summary-note svg { flex: 0 0 auto; color: #1aa3a9; }
+    .notice-list { display: grid; gap: 8px; margin-top: 14px; }
+    .notice-row { display: flex; gap: 8px; color: #7c8e9d; font-size: 8px; line-height: 1.45; }
+    .notice-row svg { flex: 0 0 auto; color: #27ae98; }
+    .busy-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(16,36,58,.42); backdrop-filter: blur(5px); }
+    .busy-card { width: min(360px, 100%); padding: 28px; border: 1px solid rgba(255,255,255,.7); border-radius: 18px; background: white; box-shadow: 0 25px 80px rgba(10,25,42,.22); text-align: center; }
+    .spinner { width: 38px; height: 38px; margin: 0 auto 14px; border: 3px solid #e5f3f4; border-top-color: #18b4c2; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .busy-card strong { color: #20374d; font-size: 13px; }
+    .busy-card p { margin: 7px 0 0; color: #8d9aa8; font-size: 10px; line-height: 1.55; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 100; max-width: min(400px, calc(100vw - 32px)); display: flex; align-items: flex-start; gap: 9px; padding: 12px 15px; border: 1px solid #dce8eb; border-radius: 11px; background: white; color: #52677a; box-shadow: 0 12px 35px rgba(22,45,68,.15); font-size: 10px; line-height: 1.5; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast svg { flex: 0 0 auto; color: #16a4aa; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(12,31,50,.48); backdrop-filter: blur(4px); }
+    .modal { width: min(460px, 100%); padding: 24px; border-radius: 16px; background: white; box-shadow: 0 25px 80px rgba(12,31,50,.24); }
+    .modal-head { display: flex; justify-content: space-between; gap: 12px; }
+    .modal-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 11px; background: #e7f8f9; color: #1498a7; }
+    .modal-close { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 8px; background: #f2f5f7; color: #8291a0; }
+    .modal h2 { margin: 16px 0 7px; color: #20374d; font-size: 18px; letter-spacing: -.4px; }
+    .modal p { margin: 0; color: #79899a; font-size: 10px; line-height: 1.65; }
+    .modal-list { display: grid; gap: 8px; margin: 16px 0 19px; padding: 13px; border-radius: 10px; background: #f6f9fb; }
+    .modal-list span { display: flex; align-items: center; gap: 7px; color: #667a8e; font-size: 9px; }
+    .modal-list svg { color: #20a98e; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .muted-note { color: #9ba7b2; font-size: 8px; }
+    .screen-note { margin-top: 11px; color: #9ba7b2; font-size: 8px; line-height: 1.5; text-align: center; }
+    .page-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e9eef3; color: #a0abb5; font-size: 8px; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 1100px) {
+      .screen { padding: 31px 27px 48px; }
+      .topbar { padding: 0 27px; }
+      .creation-grid { grid-template-columns: minmax(0,1.3fr) minmax(230px,.8fr); }
+      .journey-card { padding: 19px 17px; }
+      .builder-toolbar { flex-wrap: wrap; }
+      .toolbar-status { margin-left: auto; }
+    }
+    @media (max-width: 850px) {
+      .sidebar { width: 76px; padding: 22px 10px 15px; }
+      .brand { justify-content: center; padding: 0 0 25px; }
+      .brand-copy, .workspace-label, .workspace-switch > svg, .sidebar-section, .nav-text, .nav-badge, .sidebar-tip, .user-label, .sidebar-footer > svg { display: none; }
+      .workspace-switch { justify-content: center; padding: 8px 5px; margin: 0 0 22px; border: 0; background: transparent; }
+      .nav-item { justify-content: center; padding: 12px 8px; }
+      .side-nav { gap: 8px; }
+      .sidebar-footer { justify-content: center; padding: 12px 0 0; }
+      .main-wrap { margin-left: 76px; }
+      .creation-grid, .below-grid { grid-template-columns: minmax(0,1fr); }
+      .journey-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(210px, .9fr); gap: 5px 18px; }
+      .journey-card h2 { grid-column: 1; }
+      .steps { grid-column: 2; grid-row: 1 / span 3; }
+      .journey-note { grid-column: 1 / -1; }
+      .feature-strip { min-height: 105px; }
+    }
+    @media (max-width: 640px) {
+      .sidebar { display: none; width: 248px; box-shadow: 15px 0 35px rgba(19,41,62,.12); }
+      body.sidebar-open .sidebar { display: flex; }
+      body.sidebar-open:after { content: ""; position: fixed; inset: 0; z-index: 15; background: rgba(16,36,58,.22); }
+      .main-wrap { margin-left: 0; }
+      .topbar { height: 58px; padding: 0 16px; }
+      .mobile-menu { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: #f0f5f7; color: #466176; }
+      .mobile-brand { display: inline-flex; align-items: center; gap: 6px; color: #1b334b; font-size: 12px; font-weight: 800; }
+      .mobile-brand .brand-mark { width: 25px; height: 25px; flex-basis: 25px; border-radius: 7px; }
+      .topbar-left { gap: 8px; }
+      .topbar-left .crumb { display: none; }
+      .topbar-right { gap: 9px; }
+      .topbar-label { display: none; }
+      .screen { padding: 25px 15px 40px; }
+      .welcome-head { align-items: flex-start; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+      .welcome-head h1 { margin-top: 10px; font-size: 32px; letter-spacing: -1.4px; }
+      .welcome-head p { font-size: 11px; }
+      .text-button { padding: 3px 0; }
+      .upload-card { padding: 17px; }
+      .dropzone { min-height: 205px; padding: 20px 13px; }
+      .journey-card { display: block; }
+      .steps { display: grid; }
+      .journey-note { margin-top: 9px; }
+      .below-grid { margin-top: 13px; }
+      .recent-card, .feature-strip { padding: 15px; }
+      .builder-head { flex-direction: column; gap: 10px; }
+      .builder-actions { padding-top: 0; }
+      .builder-actions .btn { min-height: 35px; }
+      .builder-toolbar { gap: 9px; padding: 9px; }
+      .sheet-select-wrap { width: 100%; }
+      .sheet-select-wrap select { flex: 1; max-width: none; }
+      .tab-list { order: 3; width: 100%; }
+      .tab-button { flex: 1; }
+      .toolbar-status { margin-left: 0; font-size: 8px; }
+      .privacy-banner { font-size: 8px; }
+      .preview-frame { padding: 8px; }
+      .preview-chrome { padding: 2px 3px 8px; }
+      .generated-top { padding: 11px 12px; }
+      .gen-top-right .mini-badge { display: none; }
+      .generated-content { padding: 16px 12px 18px; }
+      .gen-title-row { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 13px; }
+      .gen-title-row h2 { font-size: 19px; }
+      .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+      .kpi-card { padding: 11px; }
+      .kpi-value { font-size: 17px; }
+      .dashboard-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+      .table-toolbar { align-items: flex-start; flex-direction: column; }
+      .table-tools { width: 100%; }
+      .search-wrap { flex: 1; }
+      .search-wrap input { width: 100%; }
+      .filter-select { max-width: 46%; }
+      .structure-layout, .form-layout { grid-template-columns: minmax(0,1fr); }
+      .field-row { grid-template-columns: minmax(0,1fr) auto; }
+      .field-sample { grid-column: 1 / -1; padding-left: 27px; }
+      .dynamic-form { grid-template-columns: minmax(0,1fr); }
+      .form-field.full, .form-submit-row { grid-column: auto; }
+      .page-footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#" data-action="home" aria-label="DBApp, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.8h8l5 5v10.8a.9.9 0 0 1-.9.9H5.5a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1Z" stroke="white" stroke-width="1.5"/><path d="M13.5 4v5h5M8 13h8M8 16h4" stroke="#55d8e2" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.5" cy="16" r="1.3" fill="#55d8e2"/></svg>
+        </span>
+        <span class="brand-copy"><span class="brand-name">DB<span>App</span></span><span class="brand-sub">DADE BUREAUTIK APP</span></span>
+      </a>
+      <div class="workspace-switch">
+        <div class="workspace-avatar">D</div>
+        <div class="workspace-label"><strong>Dade Studio</strong><small>Espace de travail</small></div>
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="#99a6b3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="sidebar-section">Espace</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-action="home" aria-current="page">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.3" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.3" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.3" stroke="currentColor" stroke-width="1.5"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.3" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="nav-text">Mes applications</span><span class="nav-badge">1</span>
+        </button>
+        <button class="nav-item" data-action="demo">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4.2h12M4 8h12M4 11.8h7M4 15.6h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2.5" y="2.5" width="15" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="nav-text">Application démo</span>
+        </button>
+        <button class="nav-item" data-action="help">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 7.7a1.9 1.9 0 1 1 3.1 1.5c-.8.7-1.3 1-1.3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="14.2" r=".8" fill="currentColor"/></svg>
+          <span class="nav-text">Aide & conseils</span>
+        </button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip">
+        <span class="tip-label">DBApp · aperçu</span>
+        <strong>Un fichier utile mérite une expérience plus simple.</strong>
+        <button data-action="help">Voir comment ça marche <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-avatar">DS</div>
+        <div class="user-label"><strong>Dade Studio</strong><small>Forfait découverte</small></div>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="3" cy="8" r="1" fill="#9eabb7"/><circle cx="8" cy="8" r="1" fill="#9eabb7"/><circle cx="13" cy="8" r="1" fill="#9eabb7"/></svg>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" data-action="menu" aria-label="Ouvrir le menu"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <div class="mobile-brand"><span class="brand-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.8h8l5 5v10.8a.9.9 0 0 1-.9.9H5.5a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1Z" stroke="white" stroke-width="1.7"/><path d="M13.5 4v5h5M8 13h8M8 16h4" stroke="#55d8e2" stroke-width="1.7" stroke-linecap="round"/></svg></span>DBApp</div>
+          <div class="crumb"><strong>DBApp Studio</strong><span class="crumb-sep">/</span>Mes applications</div>
+        </div>
+        <div class="topbar-right"><span class="topbar-label">Espace de travail privé</span><div class="topbar-avatar" title="Dade Studio">DS</div></div>
+      </header>
+      <main class="screen" id="screen" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <input id="fileInput" class="visually-hidden" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
+  <div id="busyOverlay" class="busy-overlay hidden" role="status" aria-live="polite">
+    <div class="busy-card"><div class="spinner" aria-hidden="true"></div><strong>On prépare votre application…</strong><p id="busyMessage">Lecture de votre fichier et repérage des colonnes.</p></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <script>
+    const screen = document.getElementById('screen');
+    const fileInput = document.getElementById('fileInput');
+    const busyOverlay = document.getElementById('busyOverlay');
+    const toast = document.getElementById('toast');
+    const modalRoot = document.getElementById('modalRoot');
+    const state = {
+      stage: 'home', sheets: [], sheetIndex: 0, fileName: '', fileFormat: '', warnings: [],
+      tab: 'preview', search: '', filterKey: '', filterValue: '', accent: '#22c7d9', titleOverride: '',
+      toastTimer: null, pendingResponses: 0, isDemo: false
+    };
+
+    const demoHeaders = [
+      {key:'c0', label:'Date', type:'date'},
+      {key:'c1', label:'Client', type:'text'},
+      {key:'c2', label:'Région', type:'category'},
+      {key:'c3', label:'Catégorie', type:'category'},
+      {key:'c4', label:'Montant (FCFA)', type:'number'},
+      {key:'c5', label:'Statut', type:'category'}
+    ];
+    const demoSeed = [
+      ['2026-11-03','Awa Distribution','Abidjan','Électronique',1250000,'Payée'],
+      ['2026-11-04','Ivoire Services','Yamoussoukro','Fournitures',485000,'En attente'],
+      ['2026-11-05','Cabinet Horizon','Abidjan','Informatique',910000,'Payée'],
+      ['2026-11-06','École Les Pionniers','Bouaké','Fournitures',325000,'Payée'],
+      ['2026-11-08','Sotra Conseil','Abidjan','Services',675000,'En attente'],
+      ['2026-11-10','Coopérative du Centre','Daloa','Équipement',1480000,'Payée'],
+      ['2026-11-11','Groupe Naya','San-Pédro','Électronique',735000,'En retard'],
+      ['2026-11-13','Institut Avenir','Abidjan','Services',530000,'Payée'],
+      ['2026-11-15','Marché Plus','Bouaké','Fournitures',280000,'En attente'],
+      ['2026-11-17','Nova Bâtiment','Abidjan','Équipement',1875000,'Payée'],
+      ['2026-11-19','Ferme Koffi','Daloa','Électronique',420000,'Payée'],
+      ['2026-11-21','Bureau Central','Yamoussoukro','Services',645000,'En retard'],
+      ['2026-11-23','Alliance Formation','Abidjan','Informatique',990000,'Payée'],
+      ['2026-11-25','Agro Ivoire','San-Pédro','Équipement',1120000,'En attente'],
+      ['2026-11-27','Comptoir du Lac','Bouaké','Fournitures',395000,'Payée'],
+      ['2026-11-29','Kawa Média','Abidjan','Services',585000,'Payée']
+    ];
+
+    function icon(name, size=16) {
+      const paths = {
+        upload: '<path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+        shield: '<path d="M12 3.2 19 6v5.1c0 4.2-2.8 7.7-7 9.7-4.2-2-7-5.5-7-9.7V6l7-2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.7 12.1 2.1 2.1 4.6-4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        check: '<path d="m5 12 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        arrow: '<path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        spark: '<path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="currentColor"/>',
+        table: '<rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18M9 9v11m6-11v11" stroke="currentColor" stroke-width="1.5"/>',
+        chart: '<path d="M4 19V5m0 14h17M8 15l3.5-4 3 2 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="7" r="1.5" fill="currentColor"/>',
+        users: '<path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19m6-8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm5-6.7a3.5 3.5 0 0 1 0 6.7m1.5 3h.5a3.5 3.5 0 0 1 3.5 3.5V19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+        search: '<circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+        download: '<path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        grid: '<rect x="3" y="3" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.4" stroke="currentColor" stroke-width="1.5"/>',
+        file: '<path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v5h5M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+        x: '<path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+        bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Zm-8 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        checkCircle: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        lock: '<rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+        plus: '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+        clock: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+        layers: '<path d="m12 3 9 4.7-9 4.8-9-4.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m3 12.2 9 4.8 9-4.8M3 16.5l9 4.5 9-4.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'
+      };
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true">${paths[name] || paths.spark}</svg>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function notify(message, type='info') {
+      toast.innerHTML = `${icon(type === 'error' ? 'x' : 'checkCircle', 15)}<span>${escapeHtml(message)}</span>`;
+      toast.classList.add('show');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
+    }
+    function showBusy(show, message='Lecture de votre fichier et repérage des colonnes.') {
+      document.getElementById('busyMessage').textContent = message;
+      busyOverlay.classList.toggle('hidden', !show);
+    }
+    function titleFromFilename(filename) {
+      const stem = String(filename || 'Ma nouvelle application').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      return stem ? stem.charAt(0).toLocaleUpperCase('fr-FR') + stem.slice(1) : 'Ma nouvelle application';
+    }
+    function currentSheet() { return state.sheets[state.sheetIndex] || state.sheets[0]; }
+    function sheetTitle(sheet=currentSheet()) {
+      if (state.titleOverride) return state.titleOverride;
+      if (state.isDemo) return 'Suivi des ventes';
+      const title = titleFromFilename(state.fileName);
+      return title && title !== 'Classeur' ? title : (sheet?.name || 'Ma nouvelle application');
+    }
+    function fmtNumber(value, maximumFractionDigits=0) {
+      return new Intl.NumberFormat('fr-FR', {maximumFractionDigits}).format(Number(value) || 0);
+    }
+    function formatValue(value, header) {
+      if (value === '' || value === null || value === undefined) return '—';
+      if (typeof value === 'number') {
+        const number = fmtNumber(value, Number.isInteger(value) ? 0 : 2);
+        if (/fcfa|xof|cfa/i.test(header?.label || '')) return `${number} FCFA`;
+        return number;
+      }
+      if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
+      return String(value);
+    }
+    function getNumericHeaders(sheet) {
+      if (!sheet) return [];
+      return sheet.headers.filter(h => h.type === 'number' || sheet.rows.some(r => typeof r[h.key] === 'number'));
+    }
+    function getCategoryHeader(sheet) {
+      if (!sheet) return null;
+      const candidates = sheet.headers.filter(h => h.type === 'category');
+      for (const h of candidates) {
+        const values = new Set(sheet.rows.map(row => String(row[h.key] ?? '')).filter(Boolean));
+        if (values.size > 1 && values.size <= 12) return h;
+      }
+      for (const h of sheet.headers.filter(h => h.type === 'text')) {
+        const values = new Set(sheet.rows.map(row => String(row[h.key] ?? '')).filter(Boolean));
+        if (values.size > 1 && values.size <= 8) return h;
+      }
+      return null;
+    }
+    function getDateHeader(sheet) { return sheet?.headers.find(h => h.type === 'date') || null; }
+    function isMoney(header) { return /fcfa|xof|cfa|montant|prix|revenu|vente|total|chiffre|budget|amount|cost/i.test(header?.label || ''); }
+    function appMode(sheet=currentSheet()) { return sheet?.mode || 'dashboard'; }
+    function filteredRows(sheet=currentSheet()) {
+      if (!sheet) return [];
+      const query = state.search.trim().toLocaleLowerCase('fr-FR');
+      return sheet.rows.filter(row => {
+        if (state.filterKey && state.filterValue && String(row[state.filterKey] ?? '') !== state.filterValue) return false;
+        if (!query) return true;
+        return sheet.headers.some(h => String(row[h.key] ?? '').toLocaleLowerCase('fr-FR').includes(query));
+      });
+    }
+    function uniqueValues(sheet, header) {
+      if (!sheet || !header) return [];
+      return [...new Set(sheet.rows.map(row => String(row[header.key] ?? '')).filter(Boolean))];
+    }
+    function getStats(sheet) {
+      const rows = sheet?.rows || [];
+      const numeric = getNumericHeaders(sheet);
+      const category = getCategoryHeader(sheet);
+      const metric = numeric[0] || null;
+      const values = metric ? rows.map(r => Number(r[metric.key])).filter(n => Number.isFinite(n)) : [];
+      const sum = values.reduce((a,b) => a+b, 0);
+      const average = values.length ? sum / values.length : 0;
+      const distinct = category ? uniqueValues(sheet, category).length : (sheet?.headers.length || 0);
+      return {rows, numeric, category, metric, values, sum, average, distinct};
+    }
+    function kpiCards(sheet) {
+      const stats = getStats(sheet);
+      const count = sheet?.rows.length || 0;
+      const money = stats.metric && isMoney(stats.metric);
+      let metricLabel = stats.metric ? `${money ? 'Total' : 'Moyenne'} · ${stats.metric.label}` : 'Champs détectés';
+      let metricValue = stats.metric ? (money ? stats.sum : stats.average) : (sheet?.headers.length || 0);
+      let metricFormatted = stats.metric ? formatValue(metricValue, stats.metric) : String(metricValue);
+      const categoryLabel = stats.category ? `Valeurs · ${stats.category.label}` : 'Colonnes reconnues';
+      const cards = [
+        {label:'Enregistrements', value:fmtNumber(count), note:'lignes de données', icon:'users'},
+        {label:metricLabel, value:metricFormatted, note:stats.metric ? (money ? 'somme calculée sur l’aperçu' : 'moyenne sur l’aperçu') : 'dans cette feuille', icon:'chart'},
+        {label:categoryLabel, value:fmtNumber(stats.distinct), note:stats.category ? 'valeurs uniques' : 'champs détectés', icon:'grid'}
+      ];
+      return cards;
+    }
+    function renderBars(sheet) {
+      const stats = getStats(sheet);
+      const group = stats.category;
+      if (!group) return `<div class="empty-chart">Ajoutez une colonne de catégorie pour obtenir une répartition.</div>`;
+      const grouped = new Map();
+      sheet.rows.forEach(row => {
+        const label = String(row[group.key] ?? '').trim() || 'Non renseigné';
+        const value = stats.metric && typeof row[stats.metric.key] === 'number' ? row[stats.metric.key] : 1;
+        grouped.set(label, (grouped.get(label) || 0) + value);
+      });
+      const items = [...grouped.entries()].sort((a,b) => b[1]-a[1]).slice(0,6);
+      const max = Math.max(...items.map(item => item[1]), 1);
+      return `<div class="bar-list">${items.map(([label,value]) => {
+        const selected = state.filterKey === group.key && state.filterValue === label;
+        const width = Math.max(4, Math.round(value / max * 100));
+        return `<button class="bar-row ${selected?'selected':''}" data-action="chart-filter" data-key="${escapeHtml(group.key)}" data-value="${escapeHtml(label)}" title="Filtrer sur ${escapeHtml(label)}"><span class="bar-label">${escapeHtml(label)}</span><span class="bar-track"><span class="bar-fill" style="width:${width}%;--accent:${state.accent}"></span></span><span class="bar-value">${escapeHtml(formatValue(value,stats.metric))}</span></button>`;
+      }).join('')}</div>`;
+    }
+    function renderInsights(sheet) {
+      const stats = getStats(sheet);
+      const items = [];
+      if (stats.category) {
+        const grouped = new Map();
+        sheet.rows.forEach(row => {
+          const label = String(row[stats.category.key] ?? 'Non renseigné');
+          const value = stats.metric && typeof row[stats.metric.key] === 'number' ? row[stats.metric.key] : 1;
+          grouped.set(label, (grouped.get(label) || 0) + value);
+        });
+        const top = [...grouped.entries()].sort((a,b)=>b[1]-a[1])[0];
+        if (top) items.push({icon:'grid', label:`${stats.category.label} dominante`, note:top[0], value:formatValue(top[1],stats.metric)});
+      }
+      const dateHeader = getDateHeader(sheet);
+      if (dateHeader && sheet.rows.length) {
+        const dates = sheet.rows.map(r => String(r[dateHeader.key] || '')).filter(Boolean).sort();
+        if (dates.length) items.push({icon:'clock', label:'Période couverte', note:`${dates[0]} — ${dates[dates.length-1]}`, value:`${dates.length} dates`});
+      }
+      if (stats.metric && !items.some(i => i.label.includes(stats.metric.label))) {
+        items.push({icon:'chart', label:stats.metric.label, note:isMoney(stats.metric)?'valeur cumulée':'valeur moyenne', value:formatValue(isMoney(stats.metric)?stats.sum:stats.average,stats.metric)});
+      }
+      if (!items.length) items.push({icon:'layers', label:'Structure reconnue', note:'Feuille prête à être explorée', value:`${sheet.headers.length} champs`});
+      return `<div class="insight-list">${items.slice(0,3).map(item=>`<div class="insight-row"><span class="insight-icon">${icon(item.icon,13)}</span><span class="insight-text"><strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.note)}</small></span><span class="insight-value">${escapeHtml(item.value)}</span></div>`).join('')}</div>`;
+    }
+    function renderTableBody(sheet, rows, maxCols=6) {
+      const headers = sheet.headers.slice(0,maxCols);
+      if (!rows.length) return `<tr><td colspan="${Math.max(1,headers.length)}" class="table-empty">Aucune ligne ne correspond à cette recherche.</td></tr>`;
+      return rows.slice(0,80).map(row=>`<tr>${headers.map(h=>{
+        const value = row[h.key];
+        if (/statut|status/i.test(h.label) && value) return `<td><span class="status-pill">${escapeHtml(formatValue(value,h))}</span></td>`;
+        return `<td title="${escapeHtml(formatValue(value,h))}">${escapeHtml(formatValue(value,h))}</td>`;
+      }).join('')}</tr>`).join('');
+    }
+    function renderPreview(sheet) {
+      if (appMode(sheet) === 'form') return renderForm(sheet);
+      const cards = kpiCards(sheet);
+      const group = getCategoryHeader(sheet);
+      const rows = filteredRows(sheet);
+      const filters = group ? uniqueValues(sheet, group) : [];
+      const selectedLabel = state.filterValue ? ` · ${state.filterValue}` : '';
+      return `<div class="preview-frame" style="--accent:${state.accent}">
+        <div class="preview-chrome"><span class="chrome-left"><span class="chrome-dots"><span></span><span></span><span></span></span> Aperçu de l’application</span><span>Responsive · mobile & bureau</span></div>
+        <section class="generated-app">
+          <div class="generated-top"><div class="gen-brand"><span class="gen-brand-mark">${icon('file',14)}</span><span>${escapeHtml(sheetTitle(sheet))}</span></div><div class="gen-top-right"><span class="mini-badge">Application interactive</span><span class="app-status"><i></i> Aperçu prêt</span></div></div>
+          <div class="generated-content">
+            <div class="gen-title-row"><div><div class="gen-eyebrow">Vue d’ensemble · ${escapeHtml(sheet.name)}</div><h2>${escapeHtml(sheetTitle(sheet))}</h2><p>Une vue claire de vos données, préparée automatiquement depuis votre fichier.</p></div><span class="app-status"><i></i>${fmtNumber(sheet.rows.length)} lignes chargées</span></div>
+            <div class="kpi-grid">${cards.map(card=>`<div class="kpi-card"><span class="kpi-label">${escapeHtml(card.label)}<span class="kpi-icon">${icon(card.icon,12)}</span></span><strong class="kpi-value" title="${escapeHtml(card.value)}">${escapeHtml(card.value)}</strong><small class="kpi-note">${escapeHtml(card.note)}</small></div>`).join('')}</div>
+            <div class="dashboard-grid">
+              <section class="data-card"><div class="data-card-head"><div><h3>Répartition par ${escapeHtml(group?.label || 'catégorie')}</h3><p>${group ? 'Touchez un élément pour filtrer les données' : 'Analyse rapide des valeurs détectées'}</p></div>${state.filterValue?`<button class="text-button" style="font-size:8px;padding:0" data-action="clear-filter">Effacer le filtre</button>`:`<span class="chart-filter-hint">${escapeHtml(selectedLabel)}</span>`}</div>${renderBars(sheet)}</section>
+              <section class="data-card"><div class="data-card-head"><div><h3>Repères automatiques</h3><p>Résumé des colonnes reconnues</p></div><span class="kpi-icon">${icon('spark',12)}</span></div>${renderInsights(sheet)}</section>
+            </div>
+            <section class="table-card">
+              <div class="table-toolbar"><div class="table-heading"><h3>Données de la feuille</h3><small>Recherche et filtre sur les lignes importées</small></div><div class="table-tools"><label class="search-wrap">${icon('search',13)}<input id="tableSearch" type="search" placeholder="Rechercher…" value="${escapeHtml(state.search)}" aria-label="Rechercher dans les données"></label>${group && filters.length ? `<select class="filter-select" id="categoryFilter" aria-label="Filtrer par ${escapeHtml(group.label)}"><option value="">Toutes les valeurs · ${escapeHtml(group.label)}</option>${filters.map(v=>`<option value="${escapeHtml(v)}" ${state.filterValue===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}</select>`:''}</div></div>
+              <div class="table-scroll"><table><thead><tr>${sheet.headers.slice(0,6).map(h=>`<th>${escapeHtml(h.label)}</th>`).join('')}</tr></thead><tbody id="previewTableBody">${renderTableBody(sheet,rows,6)}</tbody></table></div>
+              <div class="table-footer"><span id="rowCountText">${fmtNumber(rows.length)} résultat${rows.length>1?'s':''}${state.filterValue?` · ${escapeHtml(state.filterValue)}`:''}</span><span>Jusqu’à 80 lignes affichées</span></div>
+            </section>
+          </div>
+        </section>
+      </div>`;
+    }
+    function renderForm(sheet) {
+      const headers = sheet.headers;
+      const existing = sheet.rows.length;
+      const formFields = headers.map((h,index)=>{
+        const values = uniqueValues(sheet,h);
+        const useSelect = (h.type === 'category' || h.type === 'boolean') && values.length > 0 && values.length <= 20;
+        const required = index < Math.min(3,headers.length) ? 'required' : '';
+        const wide = h.type === 'text' && h.label.length > 22 ? 'full' : '';
+        let field;
+        if (useSelect) {
+          const opts = h.type === 'boolean' ? [...new Set(['Oui','Non',...values])] : values;
+          field = `<select name="${escapeHtml(h.key)}" ${required}><option value="">Choisir…</option>${opts.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('')}</select>`;
+        } else if (h.type === 'number') {
+          field = `<input name="${escapeHtml(h.key)}" type="number" step="any" placeholder="Saisir ${escapeHtml(h.label.toLocaleLowerCase('fr-FR'))}" ${required}>`;
+        } else if (h.type === 'date') {
+          field = `<input name="${escapeHtml(h.key)}" type="date" ${required}>`;
+        } else if (h.type === 'boolean') {
+          field = `<select name="${escapeHtml(h.key)}" ${required}><option value="">Choisir…</option><option value="Oui">Oui</option><option value="Non">Non</option></select>`;
+        } else if (h.type === 'text' && (h.label.toLowerCase().includes('description') || h.label.toLowerCase().includes('commentaire'))) {
+          field = `<textarea name="${escapeHtml(h.key)}" placeholder="Saisir ${escapeHtml(h.label.toLocaleLowerCase('fr-FR'))}" ${required}></textarea>`;
+        } else {
+          field = `<input name="${escapeHtml(h.key)}" type="text" placeholder="Saisir ${escapeHtml(h.label.toLocaleLowerCase('fr-FR'))}" ${required}>`;
+        }
+        return `<div class="form-field ${wide}"><label for="form_${escapeHtml(h.key)}">${escapeHtml(h.label)}${required?' <span style="color:#18a6b4">*</span>':''}</label><div id="form_${escapeHtml(h.key)}">${field}</div></div>`;
+      }).join('');
+      return `<div class="preview-frame" style="--accent:${state.accent}"><div class="preview-chrome"><span class="chrome-left"><span class="chrome-dots"><span></span><span></span><span></span></span> Formulaire généré</span><span>Responsive · mobile & bureau</span></div>
+        <section class="generated-app"><div class="generated-top"><div class="gen-brand"><span class="gen-brand-mark">${icon('file',14)}</span><span>${escapeHtml(sheetTitle(sheet))}</span></div><div class="gen-top-right"><span class="mini-badge">Formulaire intelligent</span><span class="app-status"><i></i> Aperçu prêt</span></div></div>
+          <div class="generated-content"><div class="gen-title-row"><div><div class="gen-eyebrow">Formulaire · ${escapeHtml(sheet.name)}</div><h2>${escapeHtml(sheetTitle(sheet))}</h2><p>Les champs ont été créés à partir des colonnes de votre fichier. Ajoutez une saisie pour tester.</p></div></div>
+            <div class="form-layout"><section class="form-card"><h3>Nouvelle saisie</h3><p class="form-desc">Les champs et types sont déduits automatiquement. Les champs avec une étoile sont requis dans cette démo.</p><form class="dynamic-form" id="dynamicForm">${formFields}<div class="form-submit-row"><button class="btn btn-cyan" type="submit">${icon('plus',13)}Ajouter une réponse</button></div></form></section>
+            <aside class="form-summary"><h3>Réponses de cette session</h3><div class="summary-big">${fmtNumber(existing)}</div><p>ligne${existing===1?'':'s'} déjà présente${existing===1?'':'s'} dans l’aperçu du classeur.</p><div class="summary-note">${icon('shield',14)} Les nouvelles réponses restent dans cette session de démonstration et ne sont pas enregistrées sur un compte.</div><div class="notice-list"><div class="notice-row">${icon('check',12)} Champs générés à partir des en-têtes</div><div class="notice-row">${icon('check',12)} Types de données détectés automatiquement</div><div class="notice-row">${icon('check',12)} Export CSV disponible depuis l’éditeur</div></div></aside></div>
+          </div></section></div>`;
+    }
+    function renderStructure(sheet) {
+      const rows = sheet.rows || [];
+      const headerRows = sheet.headers.map((h,i)=>{
+        const sample = rows.map(r=>r[h.key]).find(v=>v!=='' && v!==null && v!==undefined);
+        const types = {number:'Nombre',date:'Date',category:'Catégorie',boolean:'Oui / Non',text:'Texte'};
+        return `<div class="field-row"><div class="field-name"><span class="field-index">${String(i+1).padStart(2,'0')}</span><span>${escapeHtml(h.label)}</span></div><span class="field-type ${h.type==='category'?'type-chip':''}">${types[h.type]||'Texte'}</span><span class="field-sample" title="Exemple : ${escapeHtml(formatValue(sample,h))}">Ex. ${escapeHtml(formatValue(sample,h))}</span></div>`;
+      }).join('');
+      const mode = appMode(sheet)==='form' ? 'Formulaire intelligent' : 'Tableau de bord interactif';
+      return `<div class="structure-layout"><section class="structure-card"><h3>Champs détectés</h3><p>DBApp a lu les en-têtes de la feuille « ${escapeHtml(sheet.name)} » et estimé un type pour chaque colonne.</p><div class="field-list">${headerRows}</div></section>
+        <aside class="structure-card detection-card"><h3>Interprétation automatique</h3><p>Une première interface a été préparée à partir de la structure de vos données.</p><div class="detection-type"><span class="detection-type-icon">${icon(appMode(sheet)==='form'?'file':'chart',16)}</span><span><strong>${mode}</strong><small>${appMode(sheet)==='form'?'Saisie guidée à partir des colonnes':'Indicateurs, filtres et tableau de données'}</small></span></div><div class="detection-stat"><span>Feuille active</span><strong>${escapeHtml(sheet.name)}</strong></div><div class="detection-stat"><span>Enregistrements lus</span><strong>${fmtNumber(sheet.rows.length)}</strong></div><div class="detection-stat"><span>Colonnes reconnues</span><strong>${fmtNumber(sheet.headers.length)}</strong></div><div class="detection-stat"><span>Source</span><strong>${state.isDemo?'Exemple DBApp':escapeHtml(state.fileFormat)}</strong></div>
+          <div class="palette-row"><span class="swatch-label">Couleur d’accent</span>${[['#22c7d9','Cyan'],['#6d75e8','Indigo'],['#20a77b','Vert'],['#e59445','Ambre']].map(([color,label])=>`<button class="swatch ${state.accent===color?'active':''}" data-action="theme" data-color="${color}" style="background:${color}" aria-label="Couleur ${label}" title="${label}"></button>`).join('')}</div>
+        </aside></div>`;
+    }
+    function renderDataTab(sheet) {
+      const rows = filteredRows(sheet);
+      const headers = sheet.headers.slice(0,18);
+      const warning = sheet.truncated ? `<div class="data-warning">L’aperçu est limité pour garder l’application fluide. Le classeur original n’est pas modifié.</div>` : '';
+      return `<section class="data-tab-card"><div class="data-tab-head"><div><h3>Données importées</h3><p>${escapeHtml(sheet.name)} · ${fmtNumber(sheet.rows.length)} ligne${sheet.rows.length===1?'':'s'} · ${fmtNumber(sheet.headers.length)} colonne${sheet.headers.length===1?'':'s'}</p></div><label class="search-wrap">${icon('search',13)}<input id="dataSearch" type="search" placeholder="Rechercher…" value="${escapeHtml(state.search)}" aria-label="Rechercher dans les données"></label></div>${warning}<div class="data-table-scroll"><table><thead><tr>${headers.map(h=>`<th>${escapeHtml(h.label)}</th>`).join('')}</tr></thead><tbody id="dataTableBody">${renderTableBody(sheet,rows,18)}</tbody></table></div><div class="table-footer"><span id="dataRowCount">${fmtNumber(rows.length)} résultat${rows.length===1?'':'s'}</span><span>${state.isDemo?'Données de démonstration':'Fichier analysé temporairement'}</span></div></section>`;
+    }
+    function renderEditor() {
+      const sheet = currentSheet();
+      if (!sheet) return renderHome();
+      state.stage = 'editor';
+      const mode = appMode(sheet)==='form' ? 'Formulaire' : 'Tableau de bord';
+      const tabNames = [['preview','Aperçu'],['structure','Structure'],['data','Données']];
+      const sheetOptions = state.sheets.map((s,i)=>`<option value="${i}" ${i===state.sheetIndex?'selected':''}>${escapeHtml(s.name)}</option>`).join('');
+      let content = state.tab==='structure' ? renderStructure(sheet) : state.tab==='data' ? renderDataTab(sheet) : renderPreview(sheet);
+      const warning = state.warnings.length ? `<div class="privacy-banner">${icon('spark',14)}<span>${state.warnings.map(escapeHtml).join(' ')}</span></div>` : '';
+      screen.innerHTML = `<div class="builder-head"><div><button class="back-link" data-action="home">${icon('arrow',13)} Retour à mes applications</button><div class="builder-title"><span class="eyebrow"><span class="dot"></span> APPLICATION GÉNÉRÉE AUTOMATIQUEMENT</span><h1><input id="appTitleInput" class="title-edit" value="${escapeHtml(sheetTitle(sheet))}" aria-label="Nom de l’application" maxlength="70"></h1><p>${escapeHtml(state.fileName || 'Exemple de démonstration')} · ${fmtNumber(sheet.rows.length)} enregistrements · ${fmtNumber(sheet.headers.length)} champs</p><div class="builder-meta"><span class="meta-dot"></span>${mode} détecté <span>·</span>${state.isDemo?'Données de démo':'Fichier analysé temporairement'}</div></div></div><div class="builder-actions"><button class="btn btn-light" data-action="export">${icon('download',13)}Exporter CSV</button><button class="btn btn-primary" data-action="publish">${icon('spark',13)}Publier</button></div></div>
+        <div class="builder-toolbar"><label class="sheet-select-wrap">${icon('layers',14)} Feuille<select id="sheetSelect" aria-label="Choisir une feuille">${sheetOptions}</select></label><div class="tab-list" role="tablist" aria-label="Éditeur"><button class="tab-button ${state.tab==='preview'?'active':''}" data-action="tab" data-tab="preview" role="tab" aria-selected="${state.tab==='preview'}">Aperçu</button><button class="tab-button ${state.tab==='structure'?'active':''}" data-action="tab" data-tab="structure" role="tab" aria-selected="${state.tab==='structure'}">Structure</button><button class="tab-button ${state.tab==='data'?'active':''}" data-action="tab" data-tab="data" role="tab" aria-selected="${state.tab==='data'}">Données</button></div><span class="toolbar-status"><i class="auto-dot"></i>Détection automatique · ${mode}</span></div>
+        <div class="privacy-banner">${icon('lock',14)}<span><strong>Aperçu de prototype :</strong> votre fichier est analysé temporairement pour créer cette vue. Il n’est pas conservé. Les comptes, sauvegarde des projets et publication par URL seront à connecter pour une version de production.</span></div>${warning}<div id="editorContent">${content}</div><div class="screen-note">DBApp Studio · prototype de validation · les macros ne sont pas exécutées et les calculs du classeur ne sont pas recalculés.</div>`;
+      const titleInput = document.getElementById('appTitleInput');
+      titleInput.addEventListener('input', () => { state.titleOverride = titleInput.value; const names = screen.querySelectorAll('.gen-brand > span:last-child, .gen-title-row h2'); names.forEach(n=>n.textContent = titleInput.value || 'Ma nouvelle application'); });
+      const searchInput = document.getElementById('tableSearch') || document.getElementById('dataSearch');
+      if (searchInput) searchInput.addEventListener('input', event => {
+        state.search = event.target.value;
+        updateVisibleTable(sheet);
+      });
+      const filterSelect = document.getElementById('categoryFilter');
+      if (filterSelect) filterSelect.addEventListener('change', event => {
+        const group = getCategoryHeader(sheet);
+        state.filterKey = event.target.value && group ? group.key : '';
+        state.filterValue = event.target.value;
+        renderEditor();
+      });
+      const form = document.getElementById('dynamicForm');
+      if (form) form.addEventListener('submit', submitForm);
+      if (window.innerWidth <= 640) document.body.classList.remove('sidebar-open');
+    }
+    function updateVisibleTable(sheet) {
+      const rows = filteredRows(sheet);
+      const previewBody = document.getElementById('previewTableBody');
+      const dataBody = document.getElementById('dataTableBody');
+      if (previewBody) previewBody.innerHTML = renderTableBody(sheet,rows,6);
+      if (dataBody) dataBody.innerHTML = renderTableBody(sheet,rows,18);
+      const text = `${fmtNumber(rows.length)} résultat${rows.length===1?'':'s'}${state.filterValue?` · ${escapeHtml(state.filterValue)}`:''}`;
+      const previewCount = document.getElementById('rowCountText');
+      const dataCount = document.getElementById('dataRowCount');
+      if (previewCount) previewCount.innerHTML = text;
+      if (dataCount) dataCount.innerHTML = text;
+    }
+    function submitForm(event) {
+      event.preventDefault();
+      const sheet = currentSheet();
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+      const row = {};
+      sheet.headers.forEach(h=>{
+        const raw = String(formData.get(h.key) ?? '').trim();
+        if (h.type === 'number' && raw !== '') row[h.key] = Number(raw);
+        else row[h.key] = raw;
+      });
+      sheet.rows.unshift(row);
+      sheet.rowCount = sheet.rows.length;
+      if (sheet.rows.length >= 3) sheet.mode = 'dashboard';
+      state.search = '';
+      notify('Réponse ajoutée à l’aperçu. Elle reste dans cette session.');
+      renderEditor();
+    }
+    function renderHome() {
+      state.stage = 'home';
+      screen.innerHTML = `<section class="welcome-head"><div><span class="eyebrow"><span class="dot"></span> DBAPP STUDIO · CRÉATION RAPIDE</span><h1>Un tableur. <span>Une belle app.</span></h1><p>Importez un fichier Excel ou CSV : DBApp repère les colonnes, comprend la structure et prépare une interface interactive automatiquement.</p></div><button class="text-button" data-action="help">Comment ça marche ? ${icon('arrow',13)}</button></section>
+        <div class="creation-grid"><section class="upload-card"><div class="card-heading"><div><span class="eyebrow">01 · PARTIR DE VOTRE FICHIER</span><h2>Créez votre première application</h2><p>Excel ou CSV — vous pourrez vérifier et ajuster l’aperçu avant de continuer.</p></div><div class="card-icon">${icon('file',18)}</div></div>
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Déposer ou choisir un fichier Excel ou CSV"><div class="upload-symbol">${icon('upload',23)}</div><h3>Glissez votre fichier ici</h3><p>ou choisissez un fichier sur votre appareil</p><div class="button-row"><button class="btn btn-primary" data-action="pick-file">Choisir mon fichier ${icon('arrow',12)}</button><button class="btn btn-light" data-action="demo">Essayer avec la démo</button></div><input id="dropInput" class="visually-hidden" type="file" accept=".xlsx,.csv"></div>
+          <div class="drop-foot"><span>${icon('checkCircle',12)} XLSX et CSV · jusqu’à 12 Mo</span><span>${icon('lock',12)} Analyse temporaire</span></div>
+        </section><aside class="journey-card"><span class="eyebrow">SIMPLE COMME BONJOUR</span><h2>De votre fichier à une mini-app en 3 étapes.</h2><div class="steps"><div class="step"><span class="step-num">01</span><div><strong>Importez</strong><small>Choisissez une feuille Excel ou un fichier CSV.</small></div></div><div class="step"><span class="step-num">02</span><div><strong>Laissez DBApp analyser</strong><small>Les colonnes et types sont détectés automatiquement.</small></div></div><div class="step"><span class="step-num">03</span><div><strong>Prévisualisez et ajustez</strong><small>Explorez le tableau de bord ou le formulaire proposé.</small></div></div></div><div class="journey-note">${icon('shield',14)} Vos fichiers restent temporaires dans ce prototype. Rien n’est enregistré après l’analyse.</div></aside></div>
+        <div class="below-grid"><section class="recent-card"><div class="section-head"><div><h2>Essayez DBApp sans importer de fichier</h2><p>Parcourez un exemple interactif, avec des données fictives.</p></div><span class="count-pill">EXEMPLE</span></div><div class="demo-project"><div class="project-icon">${icon('chart',17)}</div><div class="project-info"><strong>Suivi des ventes</strong><small>Tableau de bord · 16 lignes · données de démonstration</small></div><button class="btn btn-quiet" data-action="demo">Ouvrir l’aperçu ${icon('arrow',11)}</button></div></section><aside class="feature-strip"><h3>Conçu pour vos fichiers du quotidien</h3><div class="feature-points"><div class="feature-point">${icon('checkCircle',12)} Analyse XLSX et CSV</div><div class="feature-point">${icon('checkCircle',12)} Formulaire ou dashboard automatique</div><div class="feature-point">${icon('checkCircle',12)} Aperçu adapté au mobile</div></div></aside></div>
+        <footer class="page-footer"><span>DadeBureautikApp · DBApp</span><span>Prototype de validation · Côte d’Ivoire / Afrique francophone</span></footer>`;
+      const dropzone = document.getElementById('dropzone');
+      const dropInput = document.getElementById('dropInput');
+      if (dropzone) {
+        dropzone.addEventListener('click', event => { if (!event.target.closest('button')) fileInput.click(); });
+        dropzone.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); fileInput.click(); } });
+        dropzone.addEventListener('dragover', event => { event.preventDefault(); dropzone.classList.add('drag-over'); });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+        dropzone.addEventListener('drop', event => { event.preventDefault(); dropzone.classList.remove('drag-over'); if (event.dataTransfer.files[0]) analyzeFile(event.dataTransfer.files[0]); });
+      }
+      if (dropInput) dropInput.addEventListener('change', event => { const file = event.target.files[0]; if (file) analyzeFile(file); });
+      if (window.innerWidth <= 640) document.body.classList.remove('sidebar-open');
+    }
+    function openDemo() {
+      state.fileName = 'suivi_ventes_demo.xlsx';
+      state.fileFormat = 'XLSX';
+      state.isDemo = true;
+      state.warnings = [];
+      state.sheetIndex = 0;
+      state.tab = 'preview';
+      state.search = '';
+      state.filterKey = '';
+      state.filterValue = '';
+      state.titleOverride = '';
+      state.accent = '#22c7d9';
+      const rows = demoSeed.map(line=>Object.fromEntries(demoHeaders.map((h,i)=>[h.key,line[i]])));
+      state.sheets = [{name:'Ventes',headers:demoHeaders,rows,rowCount:rows.length,mode:'dashboard',truncated:false}];
+      renderEditor();
+    }
+    async function analyzeFile(file) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['xlsx','csv'].includes(ext)) { notify('Choisissez un fichier .xlsx ou .csv.', 'error'); return; }
+      if (file.size > 12 * 1024 * 1024) { notify('Le fichier dépasse la limite de 12 Mo.', 'error'); return; }
+      if (!file.size) { notify('Ce fichier est vide.', 'error'); return; }
+      showBusy(true, 'Lecture du fichier et repérage des feuilles, colonnes et types.');
+      try {
+        const response = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: {'Content-Type': ext==='csv' ? 'text/csv' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'X-File-Name': encodeURIComponent(file.name)},
+          body: file
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Le fichier n’a pas pu être analysé.');
+        state.fileName = result.fileName || file.name;
+        state.fileFormat = result.format || ext.toUpperCase();
+        state.sheets = result.sheets || [];
+        state.warnings = result.warnings || [];
+        state.sheetIndex = 0;
+        state.tab = 'preview';
+        state.search = '';
+        state.filterKey = '';
+        state.filterValue = '';
+        state.titleOverride = '';
+        state.accent = '#22c7d9';
+        state.isDemo = false;
+        renderEditor();
+        notify(`Structure détectée : ${state.sheets.length} feuille${state.sheets.length>1?'s':''} prête${state.sheets.length>1?'s':''} à prévisualiser.`);
+      } catch (error) {
+        notify(error.message || 'Une erreur est survenue pendant l’analyse.', 'error');
+      } finally {
+        showBusy(false);
+        fileInput.value = '';
+      }
+    }
+    function exportCsv() {
+      const sheet = currentSheet();
+      if (!sheet) return;
+      const rows = filteredRows(sheet);
+      const csvEscape = value => `"${String(value ?? '').replace(/"/g,'""')}"`;
+      const lines = [sheet.headers.map(h=>csvEscape(h.label)).join(';'), ...rows.map(row=>sheet.headers.map(h=>csvEscape(row[h.key])).join(';'))];
+      const blob = new Blob(['\ufeff'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${(sheetTitle(sheet)||'dbapp').toLowerCase().replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')}-donnees.csv`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      notify(`${fmtNumber(rows.length)} ligne${rows.length===1?'':'s'} exportée${rows.length===1?'':'s'} en CSV.`);
+    }
+    function showModal(kind='publish') {
+      const content = kind === 'help' ? {
+        icon:'spark', title:'Comment DBApp transforme votre fichier',
+        text:'Le prototype lit les tableaux de votre classeur, repère les en-têtes et les types de données, puis génère un aperçu adapté. Les lignes structurées deviennent un tableau de bord ; une feuille avec des en-têtes mais peu de données devient un formulaire de saisie.',
+        points:['Importez un fichier .xlsx ou .csv de 12 Mo maximum.','Choisissez la feuille à prévisualiser si le classeur en contient plusieurs.','Vérifiez la structure, testez les filtres et exportez un aperçu CSV.'],
+        button:'Compris'
+      } : {
+        icon:'spark', title:'Votre aperçu est prêt',
+        text:'Cette démo génère déjà une interface à partir de votre fichier. La publication via une URL publique nécessite encore un backend de comptes, la sauvegarde des projets et un espace de stockage configuré.',
+        points:['Aucun lien public n’est créé dans ce prototype.','Le fichier importé n’est pas conservé après l’analyse.','La prochaine étape produit est de connecter authentification, sauvegarde et publication.'],
+        button:'Continuer à explorer'
+      };
+      modalRoot.innerHTML = `<div class="modal-backdrop" data-action="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><span class="modal-icon">${icon(content.icon,17)}</span><button class="modal-close" data-action="close-modal" aria-label="Fermer">${icon('x',14)}</button></div><h2 id="modalTitle">${escapeHtml(content.title)}</h2><p>${escapeHtml(content.text)}</p><div class="modal-list">${content.points.map(point=>`<span>${icon('checkCircle',12)}${escapeHtml(point)}</span>`).join('')}</div><div class="modal-actions"><button class="btn btn-primary" data-action="close-modal">${escapeHtml(content.button)}</button></div></section></div>`;
+      const dialog = modalRoot.querySelector('.modal');
+      if (dialog) dialog.focus();
+    }
+
+    document.addEventListener('click', event => {
+      const actionEl = event.target.closest('[data-action]');
+      if (!actionEl) return;
+      const action = actionEl.dataset.action;
+      if (action === 'home') { state.search=''; state.filterKey=''; state.filterValue=''; renderHome(); document.body.classList.remove('sidebar-open'); }
+      if (action === 'pick-file') fileInput.click();
+      if (action === 'demo') { openDemo(); document.body.classList.remove('sidebar-open'); }
+      if (action === 'help') showModal('help');
+      if (action === 'publish') showModal('publish');
+      if (action === 'close-modal') modalRoot.innerHTML = '';
+      if (action === 'modal-backdrop' && event.target === actionEl) modalRoot.innerHTML = '';
+      if (action === 'export') exportCsv();
+      if (action === 'menu') document.body.classList.toggle('sidebar-open');
+      if (action === 'tab') { state.tab = actionEl.dataset.tab; state.search=''; renderEditor(); }
+      if (action === 'chart-filter') {
+        const key = actionEl.dataset.key, value = actionEl.dataset.value;
+        if (state.filterKey === key && state.filterValue === value) { state.filterKey=''; state.filterValue=''; }
+        else { state.filterKey=key; state.filterValue=value; }
+        renderEditor();
+      }
+      if (action === 'clear-filter') { state.filterKey=''; state.filterValue=''; renderEditor(); }
+      if (action === 'theme') { state.accent=actionEl.dataset.color; renderEditor(); }
+    });
+    document.addEventListener('change', event => {
+      if (event.target.id === 'fileInput') { const file=event.target.files[0]; if (file) analyzeFile(file); }
+      if (event.target.id === 'sheetSelect') { state.sheetIndex=Number(event.target.value)||0; state.search=''; state.filterKey=''; state.filterValue=''; state.titleOverride=''; renderEditor(); }
+    });
+    document.addEventListener('click', event => {
+      if (document.body.classList.contains('sidebar-open') && !event.target.closest('.sidebar') && !event.target.closest('.mobile-menu')) {
+        document.body.classList.remove('sidebar-open');
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { modalRoot.innerHTML=''; document.body.classList.remove('sidebar-open'); }
+    });
+
+    renderHome();
+  </script>
+</body>
+</html>
