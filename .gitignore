@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pyc
+.venv/
+venv/
+env/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local test artefacts
+*.log
+
+# Node test dependencies
+tests/node_modules/
