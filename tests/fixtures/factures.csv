@@ -1,0 +1,9 @@
+﻿Rapport des factures - Octobre 2026
+
+N° Facture;Date;Client;Téléphone;Ville;Montant HT (FCFA);TVA;Statut
+FAC-1001;01/10/2026;Awa Distribution;0102030405;Abidjan;1 250 000;0,18;Payée
+FAC-1002;03/10/2026;Ivoire Services;0708091011;Yamoussoukro;485 000;0,18;En attente
+FAC-1003;05/10/2026;Cabinet Horizon;0506070809;Abidjan;910 000;0,18;Payée
+FAC-1004;07/10/2026;École Les Pionniers;0101010101;Bouaké;325 000;0,18;Payée
+FAC-1005;09/10/2026;Sotra Conseil;0202020202;Abidjan;675 000;0,18;En attente
+FAC-1006;11/10/2026;Coopérative du Centre;0303030303;Daloa;1 480 000;0,18;Payée

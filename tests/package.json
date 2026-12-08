@@ -1,0 +1,13 @@
+{
+  "name": "dbapp-studio-tests",
+  "private": true,
+  "description": "Tests de l'interface DBApp Studio (jsdom)",
+  "scripts": {
+    "test": "node test_ui.js && node test_e2e.js",
+    "test:ui": "node test_ui.js",
+    "test:e2e": "node test_e2e.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

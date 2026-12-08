@@ -95,7 +95,7 @@
     .card-heading h2 { margin: 7px 0 5px; color: #1d3249; font-size: 17px; letter-spacing: -.45px; }
     .card-heading p { margin: 0; color: #8b98a8; font-size: 11px; line-height: 1.55; }
     .card-icon { width: 39px; height: 39px; display: grid; flex: 0 0 39px; place-items: center; border-radius: 12px; background: #e7f9fa; color: #13a2b2; }
-    .dropzone { min-height: 226px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 23px 20px; border: 1.5px dashed #cbd9e4; border-radius: 15px; background: linear-gradient(180deg, #fbfdff, #f8fbfd); text-align: center; transition: .2s ease; }
+    .dropzone { min-height: 226px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 23px 20px; border: 1.5px dashed #cbd9e4; border-radius: 15px; background: linear-gradient(180deg, #fbfdff, #f8fbfd); text-align: center; cursor: pointer; transition: .2s ease; }
     .dropzone:hover, .dropzone.drag-over { border-color: #31bdca; background: #f0fbfc; }
     .upload-symbol { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 13px; border: 1px solid #d9eff1; border-radius: 16px; background: white; color: #19aabd; box-shadow: 0 7px 18px rgba(29,155,171,.08); }
     .dropzone h3 { margin: 0; color: #30445a; font-size: 14px; font-weight: 720; }
@@ -168,6 +168,10 @@
     .tab-button.active { color: #1e394f; background: white; box-shadow: 0 2px 6px rgba(30,50,74,.07); }
     .toolbar-status { display: flex; align-items: center; gap: 6px; color: #8896a5; font-size: 9px; white-space: nowrap; }
     .toolbar-status .auto-dot { width: 6px; height: 6px; border-radius: 50%; background: #30bfa0; }
+    .toolbar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .mode-switch { display: flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px; background: #f2f5f8; }
+    .mode-switch button { padding: 7px 10px; border: 0; border-radius: 7px; background: transparent; color: #7d8c9d; font-size: 9px; font-weight: 720; }
+    .mode-switch button.active { background: #fff; color: #118b9b; box-shadow: 0 2px 6px rgba(30,50,74,.07); }
     .privacy-banner { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 13px; padding: 10px 12px; border: 1px solid #dceef0; border-radius: 10px; background: #f3fbfc; color: #6f8792; font-size: 9px; line-height: 1.5; }
     .privacy-banner svg { flex: 0 0 auto; margin-top: 1px; color: #1ca2aa; }
     .preview-frame { padding: 13px; border: 1px solid #e4eaf0; border-radius: 17px; background: #edf2f6; }
@@ -191,7 +195,7 @@
     .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 11px; margin-bottom: 12px; }
     .kpi-card { min-width: 0; padding: 14px 15px; border: 1px solid #e8edf2; border-radius: 12px; background: #fff; }
     .kpi-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; color: #8795a4; font-size: 9px; }
-    .kpi-icon { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; color: var(--accent, #1eb9c7); background: color-mix(in srgb, var(--accent, #1eb9c7) 11%, white); }
+    .kpi-icon { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 7px; color: var(--accent, #1eb9c7); background: #eafafb; background: color-mix(in srgb, var(--accent, #1eb9c7) 11%, white); }
     .kpi-value { display: block; overflow: hidden; margin-top: 11px; color: #1a334a; font-size: clamp(17px,2vw,22px); font-weight: 780; letter-spacing: -.7px; text-overflow: ellipsis; white-space: nowrap; }
     .kpi-note { display: block; margin-top: 4px; color: #a0aab5; font-size: 8px; }
     .dashboard-grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(230px,.8fr); gap: 12px; margin-bottom: 12px; }
@@ -273,8 +277,9 @@
     .dynamic-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
     .form-field { display: grid; gap: 6px; }
     .form-field.full { grid-column: 1 / -1; }
-    .form-field label { color: #53687c; font-size: 9px; font-weight: 700; }
-    .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #e5ebf0; border-radius: 8px; background: #fbfcfd; color: #405469; font-size: 9px; }
+    .form-field label { display: grid; gap: 6px; color: #53687c; font-size: 9px; font-weight: 700; }
+    .field-optional { margin-left: 4px; color: #a9b5c0; font-size: 8px; font-weight: 600; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #e5ebf0; border-radius: 8px; background: #fbfcfd; color: #405469; font-size: 9px; font-weight: 400; }
     .form-field textarea { min-height: 68px; resize: vertical; }
     .form-submit-row { display: flex; justify-content: flex-end; grid-column: 1 / -1; margin-top: 4px; }
     .form-summary { padding: 17px; border: 1px solid #e4edf0; border-radius: 13px; background: #f3fbfc; }
@@ -317,7 +322,7 @@
       .creation-grid { grid-template-columns: minmax(0,1.3fr) minmax(230px,.8fr); }
       .journey-card { padding: 19px 17px; }
       .builder-toolbar { flex-wrap: wrap; }
-      .toolbar-status { margin-left: auto; }
+      .toolbar-right { margin-left: auto; }
     }
     @media (max-width: 850px) {
       .sidebar { width: 76px; padding: 22px 10px 15px; }
@@ -368,6 +373,7 @@
       .sheet-select-wrap select { flex: 1; max-width: none; }
       .tab-list { order: 3; width: 100%; }
       .tab-button { flex: 1; }
+      .toolbar-right { width: 100%; justify-content: space-between; }
       .toolbar-status { margin-left: 0; font-size: 8px; }
       .privacy-banner { font-size: 8px; }
       .preview-frame { padding: 8px; }
@@ -443,7 +449,7 @@
     <div class="main-wrap">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="mobile-menu" data-action="menu" aria-label="Ouvrir le menu"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+          <button class="mobile-menu" data-action="menu" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
           <div class="mobile-brand"><span class="brand-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.8h8l5 5v10.8a.9.9 0 0 1-.9.9H5.5a1 1 0 0 1-1-1V4.8a1 1 0 0 1 1-1Z" stroke="white" stroke-width="1.7"/><path d="M13.5 4v5h5M8 13h8M8 16h4" stroke="#55d8e2" stroke-width="1.7" stroke-linecap="round"/></svg></span>DBApp</div>
           <div class="crumb"><strong>DBApp Studio</strong><span class="crumb-sep">/</span>Mes applications</div>
         </div>
@@ -505,6 +511,7 @@
         shield: '<path d="M12 3.2 19 6v5.1c0 4.2-2.8 7.7-7 9.7-4.2-2-7-5.5-7-9.7V6l7-2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.7 12.1 2.1 2.1 4.6-4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
         check: '<path d="m5 12 4.2 4.2L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
         arrow: '<path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        arrowLeft: '<path d="M20 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
         spark: '<path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" fill="currentColor"/>',
         table: '<rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18M9 9v11m6-11v11" stroke="currentColor" stroke-width="1.5"/>',
         chart: '<path d="M4 19V5m0 14h17M8 15l3.5-4 3 2 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="7" r="1.5" fill="currentColor"/>',
@@ -537,19 +544,39 @@
       document.getElementById('busyMessage').textContent = message;
       busyOverlay.classList.toggle('hidden', !show);
     }
+    const TITLE_MAX = 70;
     function titleFromFilename(filename) {
-      const stem = String(filename || 'Ma nouvelle application').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-      return stem ? stem.charAt(0).toLocaleUpperCase('fr-FR') + stem.slice(1) : 'Ma nouvelle application';
+      const raw = String(filename || '').replace(/\\/g, '/').split('/').pop();
+      let stem = raw.replace(/\.(xlsx|csv)$/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!stem) return 'Ma nouvelle application';
+      // All-caps names ("RAPPORT FINAL") read better in sentence case.
+      if (stem.length > 3 && stem === stem.toLocaleUpperCase('fr-FR')) {
+        stem = stem.toLocaleLowerCase('fr-FR');
+      }
+      const title = stem.charAt(0).toLocaleUpperCase('fr-FR') + stem.slice(1);
+      return title.length > TITLE_MAX ? title.slice(0, TITLE_MAX - 1).trimEnd() + '…' : title;
     }
-    function currentSheet() { return state.sheets[state.sheetIndex] || state.sheets[0]; }
+    function currentSheet() {
+      if (!Array.isArray(state.sheets) || !state.sheets.length) return undefined;
+      if (state.sheetIndex < 0 || state.sheetIndex >= state.sheets.length) state.sheetIndex = 0;
+      return state.sheets[state.sheetIndex];
+    }
     function sheetTitle(sheet=currentSheet()) {
-      if (state.titleOverride) return state.titleOverride;
+      if (state.titleOverride) return String(state.titleOverride).slice(0, TITLE_MAX);
       if (state.isDemo) return 'Suivi des ventes';
       const title = titleFromFilename(state.fileName);
       return title && title !== 'Classeur' ? title : (sheet?.name || 'Ma nouvelle application');
     }
     function fmtNumber(value, maximumFractionDigits=0) {
-      return new Intl.NumberFormat('fr-FR', {maximumFractionDigits}).format(Number(value) || 0);
+      const number = Number(value);
+      if (!Number.isFinite(number)) return '0';
+      return new Intl.NumberFormat('fr-FR', {maximumFractionDigits}).format(number);
+    }
+    const compactNumber = new Intl.NumberFormat('fr-FR', {notation:'compact', maximumFractionDigits:1});
+    function fmtCompact(value) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return '0';
+      return Math.abs(number) < 10000 ? fmtNumber(number, 0) : compactNumber.format(number);
     }
     function formatValue(value, header) {
       if (value === '' || value === null || value === undefined) return '—';
@@ -559,11 +586,23 @@
         return number;
       }
       if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
+      if (header?.type === 'date') {
+        const text = String(value).trim();
+        // ISO values from Excel keep the wall-clock time: show a readable date.
+        const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+        if (iso) {
+          const day = `${iso[3]}/${iso[2]}/${iso[1]}`;
+          return iso[4] && iso[4] !== '00' || iso[5] && iso[5] !== '00' ? `${day} ${iso[4]}:${iso[5]}` : day;
+        }
+      }
       return String(value);
     }
     function getNumericHeaders(sheet) {
       if (!sheet) return [];
-      return sheet.headers.filter(h => h.type === 'number' || sheet.rows.some(r => typeof r[h.key] === 'number'));
+      return sheet.headers.filter(h => {
+        if (h.type === 'number') return numericValues(sheet.rows, h).length > 0;
+        return sheet.rows.some(r => typeof r[h.key] === 'number');
+      });
     }
     function getCategoryHeader(sheet) {
       if (!sheet) return null;
@@ -579,27 +618,100 @@
       return null;
     }
     function getDateHeader(sheet) { return sheet?.headers.find(h => h.type === 'date') || null; }
+    function dateStamp(value) {
+      if (value === '' || value === null || value === undefined) return null;
+      if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.getTime();
+      const text = String(value).trim();
+      if (!text) return null;
+      const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+      if (iso) return Date.UTC(+iso[1], +iso[2]-1, +iso[3], +(iso[4]||0), +(iso[5]||0));
+      const fr = text.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})(?:[ T](\d{1,2}):(\d{2}))?/);
+      if (fr) {
+        const year = fr[3].length === 2 ? 2000 + Number(fr[3]) : Number(fr[3]);
+        return Date.UTC(year, +fr[2]-1, +fr[1], +(fr[4]||0), +(fr[5]||0));
+      }
+      const parsed = Date.parse(text);
+      return Number.isNaN(parsed) ? null : parsed;
+    }
+    function displayDate(value) {
+      const stamp = dateStamp(value);
+      if (stamp === null) return String(value ?? '');
+      const raw = String(value);
+      // ISO timestamps carry their own local wall time; avoid timezone shifts.
+      const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+      return raw;
+    }
     function isMoney(header) { return /fcfa|xof|cfa|montant|prix|revenu|vente|total|chiffre|budget|amount|cost/i.test(header?.label || ''); }
-    function appMode(sheet=currentSheet()) { return sheet?.mode || 'dashboard'; }
+    function appMode(sheet=currentSheet()) {
+      if (!sheet) return 'dashboard';
+      return sheet.viewMode || sheet.mode || 'dashboard';
+    }
+    function foldText(value) {
+      return String(value ?? '')
+        .toLocaleLowerCase('fr-FR')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+    function activeFilter(sheet=currentSheet()) {
+      if (!sheet || !state.filterKey || !state.filterValue) return null;
+      const header = sheet.headers.find(h => h.key === state.filterKey);
+      if (!header) return null;
+      return { key: state.filterKey, value: state.filterValue, label: header.label };
+    }
     function filteredRows(sheet=currentSheet()) {
       if (!sheet) return [];
-      const query = state.search.trim().toLocaleLowerCase('fr-FR');
+      const filter = activeFilter(sheet);
+      const query = foldText(state.search.trim());
+      const compactQuery = query.replace(/\s/g, '');
       return sheet.rows.filter(row => {
-        if (state.filterKey && state.filterValue && String(row[state.filterKey] ?? '') !== state.filterValue) return false;
+        if (filter && String(row[filter.key] ?? '') !== filter.value) return false;
         if (!query) return true;
-        return sheet.headers.some(h => String(row[h.key] ?? '').toLocaleLowerCase('fr-FR').includes(query));
+        return sheet.headers.some(h => {
+          const raw = row[h.key];
+          if (foldText(raw).includes(query)) return true;
+          // Allow searching a number without its thousands separators ("1 250 000").
+          return compactQuery !== '' && typeof raw === 'number' && String(raw).includes(compactQuery);
+        });
       });
     }
-    function uniqueValues(sheet, header) {
+    function uniqueValues(sheet, header, sort = true) {
       if (!sheet || !header) return [];
-      return [...new Set(sheet.rows.map(row => String(row[header.key] ?? '')).filter(Boolean))];
+      const values = [...new Set(sheet.rows.map(row => String(row[header.key] ?? '').trim()).filter(Boolean))];
+      return sort ? values.sort((a, b) => a.localeCompare(b, 'fr-FR', { numeric: true, sensitivity: 'base' })) : values;
+    }
+    function numericValue(value) {
+      if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+      if (typeof value !== 'string') return null;
+      let text = value.trim();
+      if (!text) return null;
+      // Tolerate currency suffixes exported as text ("1 500 FCFA", "12,50 €").
+      text = text.replace(/\s*(?:fcfa|xof|xaf|cfa|eur|usd|€|\$|£)\s*$/i, '');
+      text = text.replace(/\u00a0/g, '').replace(/\s/g, '');
+      if (!text) return null;
+      // "1.234,56" (FR) vs "1,234.56" (EN) vs plain "12,5".
+      if (/^[-+]?\d{1,3}(\.\d{3})+,\d+$/.test(text)) text = text.replace(/\./g, '').replace(',', '.');
+      else if (/^[-+]?\d{1,3}(,\d{3})+\.\d+$/.test(text)) text = text.replace(/,/g, '');
+      else if (/^[-+]?(0|[1-9]\d{0,14}),\d+$/.test(text)) text = text.replace(',', '.');
+      if (!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(text)) return null;
+      const parsed = Number(text);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+    function numericValues(rows, header) {
+      if (!header) return [];
+      return rows.map(r => numericValue(r[header.key])).filter(n => n !== null);
     }
     function getStats(sheet) {
       const rows = sheet?.rows || [];
       const numeric = getNumericHeaders(sheet);
       const category = getCategoryHeader(sheet);
-      const metric = numeric[0] || null;
-      const values = metric ? rows.map(r => Number(r[metric.key])).filter(n => Number.isFinite(n)) : [];
+      let metric = null;
+      let best = -1;
+      for (const header of numeric) {
+        const count = numericValues(rows, header).length;
+        if (count > best) { best = count; metric = header; }
+      }
+      const values = numericValues(rows, metric);
       const sum = values.reduce((a,b) => a+b, 0);
       const average = values.length ? sum / values.length : 0;
       const distinct = category ? uniqueValues(sheet, category).length : (sheet?.headers.length || 0);
@@ -627,7 +739,8 @@
       const grouped = new Map();
       sheet.rows.forEach(row => {
         const label = String(row[group.key] ?? '').trim() || 'Non renseigné';
-        const value = stats.metric && typeof row[stats.metric.key] === 'number' ? row[stats.metric.key] : 1;
+        const numeric = stats.metric ? numericValue(row[stats.metric.key]) : null;
+        const value = numeric === null ? 1 : numeric;
         grouped.set(label, (grouped.get(label) || 0) + value);
       });
       const items = [...grouped.entries()].sort((a,b) => b[1]-a[1]).slice(0,6);
@@ -644,8 +757,9 @@
       if (stats.category) {
         const grouped = new Map();
         sheet.rows.forEach(row => {
-          const label = String(row[stats.category.key] ?? 'Non renseigné');
-          const value = stats.metric && typeof row[stats.metric.key] === 'number' ? row[stats.metric.key] : 1;
+          const label = String(row[stats.category.key] ?? '').trim() || 'Non renseigné';
+          const numeric = stats.metric ? numericValue(row[stats.metric.key]) : null;
+          const value = numeric === null ? 1 : numeric;
           grouped.set(label, (grouped.get(label) || 0) + value);
         });
         const top = [...grouped.entries()].sort((a,b)=>b[1]-a[1])[0];
@@ -653,8 +767,15 @@
       }
       const dateHeader = getDateHeader(sheet);
       if (dateHeader && sheet.rows.length) {
-        const dates = sheet.rows.map(r => String(r[dateHeader.key] || '')).filter(Boolean).sort();
-        if (dates.length) items.push({icon:'clock', label:'Période couverte', note:`${dates[0]} — ${dates[dates.length-1]}`, value:`${dates.length} dates`});
+        const stamps = sheet.rows
+          .map(r => ({raw:String(r[dateHeader.key] ?? '').trim(), ts:dateStamp(r[dateHeader.key])}))
+          .filter(d => d.raw && d.ts !== null)
+          .sort((a,b) => a.ts - b.ts);
+        if (stamps.length) {
+          const first = displayDate(stamps[0].raw);
+          const last = displayDate(stamps[stamps.length-1].raw);
+          items.push({icon:'clock', label:'Période couverte', note:`${first} — ${last}`, value:`${stamps.length} dates`});
+        }
       }
       if (stats.metric && !items.some(i => i.label.includes(stats.metric.label))) {
         items.push({icon:'chart', label:stats.metric.label, note:isMoney(stats.metric)?'valeur cumulée':'valeur moyenne', value:formatValue(isMoney(stats.metric)?stats.sum:stats.average,stats.metric)});
@@ -662,14 +783,20 @@
       if (!items.length) items.push({icon:'layers', label:'Structure reconnue', note:'Feuille prête à être explorée', value:`${sheet.headers.length} champs`});
       return `<div class="insight-list">${items.slice(0,3).map(item=>`<div class="insight-row"><span class="insight-icon">${icon(item.icon,13)}</span><span class="insight-text"><strong>${escapeHtml(item.label)}</strong><small>${escapeHtml(item.note)}</small></span><span class="insight-value">${escapeHtml(item.value)}</span></div>`).join('')}</div>`;
     }
+    const TABLE_ROW_CAP = 80;
     function renderTableBody(sheet, rows, maxCols=6) {
       const headers = sheet.headers.slice(0,maxCols);
       if (!rows.length) return `<tr><td colspan="${Math.max(1,headers.length)}" class="table-empty">Aucune ligne ne correspond à cette recherche.</td></tr>`;
-      return rows.slice(0,80).map(row=>`<tr>${headers.map(h=>{
+      const visible = rows.slice(0, TABLE_ROW_CAP);
+      const body = visible.map(row=>`<tr>${headers.map(h=>{
         const value = row[h.key];
         if (/statut|status/i.test(h.label) && value) return `<td><span class="status-pill">${escapeHtml(formatValue(value,h))}</span></td>`;
         return `<td title="${escapeHtml(formatValue(value,h))}">${escapeHtml(formatValue(value,h))}</td>`;
       }).join('')}</tr>`).join('');
+      if (rows.length > TABLE_ROW_CAP) {
+        return body + `<tr><td colspan="${Math.max(1,headers.length)}" class="table-empty">Affichage limité aux ${TABLE_ROW_CAP} premières lignes · ${fmtNumber(rows.length)} résultats au total.</td></tr>`;
+      }
+      return body;
     }
     function renderPreview(sheet) {
       if (appMode(sheet) === 'form') return renderForm(sheet);
@@ -677,7 +804,8 @@
       const group = getCategoryHeader(sheet);
       const rows = filteredRows(sheet);
       const filters = group ? uniqueValues(sheet, group) : [];
-      const selectedLabel = state.filterValue ? ` · ${state.filterValue}` : '';
+      const filter = activeFilter(sheet);
+      const selectedLabel = filter ? ` · ${filter.label} : ${filter.value}` : '';
       return `<div class="preview-frame" style="--accent:${state.accent}">
         <div class="preview-chrome"><span class="chrome-left"><span class="chrome-dots"><span></span><span></span><span></span></span> Aperçu de l’application</span><span>Responsive · mobile & bureau</span></div>
         <section class="generated-app">
@@ -686,13 +814,13 @@
             <div class="gen-title-row"><div><div class="gen-eyebrow">Vue d’ensemble · ${escapeHtml(sheet.name)}</div><h2>${escapeHtml(sheetTitle(sheet))}</h2><p>Une vue claire de vos données, préparée automatiquement depuis votre fichier.</p></div><span class="app-status"><i></i>${fmtNumber(sheet.rows.length)} lignes chargées</span></div>
             <div class="kpi-grid">${cards.map(card=>`<div class="kpi-card"><span class="kpi-label">${escapeHtml(card.label)}<span class="kpi-icon">${icon(card.icon,12)}</span></span><strong class="kpi-value" title="${escapeHtml(card.value)}">${escapeHtml(card.value)}</strong><small class="kpi-note">${escapeHtml(card.note)}</small></div>`).join('')}</div>
             <div class="dashboard-grid">
-              <section class="data-card"><div class="data-card-head"><div><h3>Répartition par ${escapeHtml(group?.label || 'catégorie')}</h3><p>${group ? 'Touchez un élément pour filtrer les données' : 'Analyse rapide des valeurs détectées'}</p></div>${state.filterValue?`<button class="text-button" style="font-size:8px;padding:0" data-action="clear-filter">Effacer le filtre</button>`:`<span class="chart-filter-hint">${escapeHtml(selectedLabel)}</span>`}</div>${renderBars(sheet)}</section>
+              <section class="data-card"><div class="data-card-head"><div><h3>Répartition par ${escapeHtml(group?.label || 'catégorie')}</h3><p>${group ? 'Touchez un élément pour filtrer les données' : 'Analyse rapide des valeurs détectées'}</p></div>${filter?`<button class="text-button" style="font-size:8px;padding:0" data-action="clear-filter">Effacer le filtre</button>`:`<span class="chart-filter-hint">${escapeHtml(selectedLabel)}</span>`}</div>${renderBars(sheet)}</section>
               <section class="data-card"><div class="data-card-head"><div><h3>Repères automatiques</h3><p>Résumé des colonnes reconnues</p></div><span class="kpi-icon">${icon('spark',12)}</span></div>${renderInsights(sheet)}</section>
             </div>
             <section class="table-card">
-              <div class="table-toolbar"><div class="table-heading"><h3>Données de la feuille</h3><small>Recherche et filtre sur les lignes importées</small></div><div class="table-tools"><label class="search-wrap">${icon('search',13)}<input id="tableSearch" type="search" placeholder="Rechercher…" value="${escapeHtml(state.search)}" aria-label="Rechercher dans les données"></label>${group && filters.length ? `<select class="filter-select" id="categoryFilter" aria-label="Filtrer par ${escapeHtml(group.label)}"><option value="">Toutes les valeurs · ${escapeHtml(group.label)}</option>${filters.map(v=>`<option value="${escapeHtml(v)}" ${state.filterValue===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}</select>`:''}</div></div>
+              <div class="table-toolbar"><div class="table-heading"><h3>Données de la feuille</h3><small>Recherche et filtre sur les lignes importées</small></div><div class="table-tools"><label class="search-wrap">${icon('search',13)}<input id="tableSearch" type="search" placeholder="Rechercher…" value="${escapeHtml(state.search)}" aria-label="Rechercher dans les données"></label>${group && filters.length ? `<select class="filter-select" id="categoryFilter" aria-label="Filtrer par ${escapeHtml(group.label)}"><option value="">Toutes les valeurs · ${escapeHtml(group.label)}</option>${filters.map(v=>`<option value="${escapeHtml(v)}" ${filter?.value===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}</select>`:''}</div></div>
               <div class="table-scroll"><table><thead><tr>${sheet.headers.slice(0,6).map(h=>`<th>${escapeHtml(h.label)}</th>`).join('')}</tr></thead><tbody id="previewTableBody">${renderTableBody(sheet,rows,6)}</tbody></table></div>
-              <div class="table-footer"><span id="rowCountText">${fmtNumber(rows.length)} résultat${rows.length>1?'s':''}${state.filterValue?` · ${escapeHtml(state.filterValue)}`:''}</span><span>Jusqu’à 80 lignes affichées</span></div>
+              <div class="table-footer"><span id="rowCountText">${fmtNumber(rows.length)} résultat${rows.length>1?'s':''}${filter?` · ${escapeHtml(filter.label)} : ${escapeHtml(filter.value)}`:''}${state.search.trim()?` · recherche « ${escapeHtml(state.search.trim())} »`:''}</span><span>${rows.length > TABLE_ROW_CAP ? `Affichage limité à ${TABLE_ROW_CAP} lignes` : 'Toutes les lignes filtrées'}</span></div>
             </section>
           </div>
         </section>
@@ -704,8 +832,11 @@
       const formFields = headers.map((h,index)=>{
         const values = uniqueValues(sheet,h);
         const useSelect = (h.type === 'category' || h.type === 'boolean') && values.length > 0 && values.length <= 20;
-        const required = index < Math.min(3,headers.length) ? 'required' : '';
+        // The first text-like column is the natural key of the sheet.
+        const firstTextKey = headers.find(h2 => h2.type === 'category' || h2.type === 'text');
+        const required = h === firstTextKey ? 'required' : '';
         const wide = h.type === 'text' && h.label.length > 22 ? 'full' : '';
+        const optionalHint = required ? '' : ' <span class="field-optional">facultatif</span>';
         let field;
         if (useSelect) {
           const opts = h.type === 'boolean' ? [...new Set(['Oui','Non',...values])] : values;
@@ -721,13 +852,13 @@
         } else {
           field = `<input name="${escapeHtml(h.key)}" type="text" placeholder="Saisir ${escapeHtml(h.label.toLocaleLowerCase('fr-FR'))}" ${required}>`;
         }
-        return `<div class="form-field ${wide}"><label for="form_${escapeHtml(h.key)}">${escapeHtml(h.label)}${required?' <span style="color:#18a6b4">*</span>':''}</label><div id="form_${escapeHtml(h.key)}">${field}</div></div>`;
+        return `<div class="form-field ${wide}"><label>${escapeHtml(h.label)}${required?' <span style="color:#18a6b4">*</span>':optionalHint}${field}</label></div>`;
       }).join('');
       return `<div class="preview-frame" style="--accent:${state.accent}"><div class="preview-chrome"><span class="chrome-left"><span class="chrome-dots"><span></span><span></span><span></span></span> Formulaire généré</span><span>Responsive · mobile & bureau</span></div>
         <section class="generated-app"><div class="generated-top"><div class="gen-brand"><span class="gen-brand-mark">${icon('file',14)}</span><span>${escapeHtml(sheetTitle(sheet))}</span></div><div class="gen-top-right"><span class="mini-badge">Formulaire intelligent</span><span class="app-status"><i></i> Aperçu prêt</span></div></div>
           <div class="generated-content"><div class="gen-title-row"><div><div class="gen-eyebrow">Formulaire · ${escapeHtml(sheet.name)}</div><h2>${escapeHtml(sheetTitle(sheet))}</h2><p>Les champs ont été créés à partir des colonnes de votre fichier. Ajoutez une saisie pour tester.</p></div></div>
             <div class="form-layout"><section class="form-card"><h3>Nouvelle saisie</h3><p class="form-desc">Les champs et types sont déduits automatiquement. Les champs avec une étoile sont requis dans cette démo.</p><form class="dynamic-form" id="dynamicForm">${formFields}<div class="form-submit-row"><button class="btn btn-cyan" type="submit">${icon('plus',13)}Ajouter une réponse</button></div></form></section>
-            <aside class="form-summary"><h3>Réponses de cette session</h3><div class="summary-big">${fmtNumber(existing)}</div><p>ligne${existing===1?'':'s'} déjà présente${existing===1?'':'s'} dans l’aperçu du classeur.</p><div class="summary-note">${icon('shield',14)} Les nouvelles réponses restent dans cette session de démonstration et ne sont pas enregistrées sur un compte.</div><div class="notice-list"><div class="notice-row">${icon('check',12)} Champs générés à partir des en-têtes</div><div class="notice-row">${icon('check',12)} Types de données détectés automatiquement</div><div class="notice-row">${icon('check',12)} Export CSV disponible depuis l’éditeur</div></div></aside></div>
+            <aside class="form-summary"><h3>Réponses de cette session</h3><div class="summary-big">${fmtNumber(sheet.sessionCount || 0)}</div><p>nouvelle${(sheet.sessionCount||0)===1?'':'s'} réponse${(sheet.sessionCount||0)===1?'':'s'} ajoutée${(sheet.sessionCount||0)===1?'':'s'} · ${fmtNumber(existing)} ligne${existing===1?'':'s'} dans la feuille d’origine.</p><div class="summary-note">${icon('shield',14)} Les nouvelles réponses restent dans cette session de démonstration et ne sont pas enregistrées sur un compte.</div><div class="notice-list"><div class="notice-row">${icon('check',12)} Champs générés à partir des en-têtes</div><div class="notice-row">${icon('check',12)} Types de données détectés automatiquement</div><div class="notice-row">${icon('check',12)} Export CSV disponible depuis l’éditeur</div></div></aside></div>
           </div></section></div>`;
     }
     function renderStructure(sheet) {
@@ -737,55 +868,91 @@
         const types = {number:'Nombre',date:'Date',category:'Catégorie',boolean:'Oui / Non',text:'Texte'};
         return `<div class="field-row"><div class="field-name"><span class="field-index">${String(i+1).padStart(2,'0')}</span><span>${escapeHtml(h.label)}</span></div><span class="field-type ${h.type==='category'?'type-chip':''}">${types[h.type]||'Texte'}</span><span class="field-sample" title="Exemple : ${escapeHtml(formatValue(sample,h))}">Ex. ${escapeHtml(formatValue(sample,h))}</span></div>`;
       }).join('');
-      const mode = appMode(sheet)==='form' ? 'Formulaire intelligent' : 'Tableau de bord interactif';
+      const isForm = appMode(sheet)==='form';
+      const mode = isForm ? 'Formulaire intelligent' : 'Tableau de bord interactif';
+      const detected = (sheet.mode || 'dashboard') === 'form' ? 'Formulaire intelligent' : 'Tableau de bord interactif';
+      const modeNote = sheet.viewMode
+        ? `Mode choisi manuellement (détection : ${detected.toLowerCase()})`
+        : 'Mode proposé par la détection automatique';
       return `<div class="structure-layout"><section class="structure-card"><h3>Champs détectés</h3><p>DBApp a lu les en-têtes de la feuille « ${escapeHtml(sheet.name)} » et estimé un type pour chaque colonne.</p><div class="field-list">${headerRows}</div></section>
-        <aside class="structure-card detection-card"><h3>Interprétation automatique</h3><p>Une première interface a été préparée à partir de la structure de vos données.</p><div class="detection-type"><span class="detection-type-icon">${icon(appMode(sheet)==='form'?'file':'chart',16)}</span><span><strong>${mode}</strong><small>${appMode(sheet)==='form'?'Saisie guidée à partir des colonnes':'Indicateurs, filtres et tableau de données'}</small></span></div><div class="detection-stat"><span>Feuille active</span><strong>${escapeHtml(sheet.name)}</strong></div><div class="detection-stat"><span>Enregistrements lus</span><strong>${fmtNumber(sheet.rows.length)}</strong></div><div class="detection-stat"><span>Colonnes reconnues</span><strong>${fmtNumber(sheet.headers.length)}</strong></div><div class="detection-stat"><span>Source</span><strong>${state.isDemo?'Exemple DBApp':escapeHtml(state.fileFormat)}</strong></div>
+        <aside class="structure-card detection-card"><h3>Interprétation automatique</h3><p>Une première interface a été préparée à partir de la structure de vos données.</p><div class="detection-type"><span class="detection-type-icon">${icon(isForm?'file':'chart',16)}</span><span><strong>${mode}</strong><small>${isForm?'Saisie guidée à partir des colonnes':'Indicateurs, filtres et tableau de données'}</small></span></div><div class="detection-stat"><span>Mode d’affichage</span><strong>${escapeHtml(modeNote)}</strong></div><div class="detection-stat"><span>Feuille active</span><strong>${escapeHtml(sheet.name)}</strong></div><div class="detection-stat"><span>Enregistrements lus</span><strong>${fmtNumber(sheet.rows.length)}</strong></div><div class="detection-stat"><span>Colonnes reconnues</span><strong>${fmtNumber(sheet.headers.length)}</strong></div><div class="detection-stat"><span>Source</span><strong>${state.isDemo?'Exemple DBApp':escapeHtml(state.fileFormat)}</strong></div>
           <div class="palette-row"><span class="swatch-label">Couleur d’accent</span>${[['#22c7d9','Cyan'],['#6d75e8','Indigo'],['#20a77b','Vert'],['#e59445','Ambre']].map(([color,label])=>`<button class="swatch ${state.accent===color?'active':''}" data-action="theme" data-color="${color}" style="background:${color}" aria-label="Couleur ${label}" title="${label}"></button>`).join('')}</div>
         </aside></div>`;
     }
+    const DATA_TAB_COL_CAP = 18;
     function renderDataTab(sheet) {
       const rows = filteredRows(sheet);
-      const headers = sheet.headers.slice(0,18);
-      const warning = sheet.truncated ? `<div class="data-warning">L’aperçu est limité pour garder l’application fluide. Le classeur original n’est pas modifié.</div>` : '';
-      return `<section class="data-tab-card"><div class="data-tab-head"><div><h3>Données importées</h3><p>${escapeHtml(sheet.name)} · ${fmtNumber(sheet.rows.length)} ligne${sheet.rows.length===1?'':'s'} · ${fmtNumber(sheet.headers.length)} colonne${sheet.headers.length===1?'':'s'}</p></div><label class="search-wrap">${icon('search',13)}<input id="dataSearch" type="search" placeholder="Rechercher…" value="${escapeHtml(state.search)}" aria-label="Rechercher dans les données"></label></div>${warning}<div class="data-table-scroll"><table><thead><tr>${headers.map(h=>`<th>${escapeHtml(h.label)}</th>`).join('')}</tr></thead><tbody id="dataTableBody">${renderTableBody(sheet,rows,18)}</tbody></table></div><div class="table-footer"><span id="dataRowCount">${fmtNumber(rows.length)} résultat${rows.length===1?'':'s'}</span><span>${state.isDemo?'Données de démonstration':'Fichier analysé temporairement'}</span></div></section>`;
+      const headers = sheet.headers.slice(0,DATA_TAB_COL_CAP);
+      const notes = [];
+      if (sheet.truncated) notes.push('L’aperçu est limité pour garder l’application fluide. Le classeur original n’est pas modifié.');
+      if (sheet.headers.length > DATA_TAB_COL_CAP) notes.push(`Seules les ${DATA_TAB_COL_CAP} premières colonnes sont affichées ici ; l’export CSV contient toutes les colonnes.`);
+      if (sheet.columnsTruncated) notes.push('Le fichier contient plus de 40 colonnes : les colonnes au-delà de la 40e ne sont pas importées.');
+      const warning = notes.length ? `<div class="data-warning">${notes.map(escapeHtml).join(' ')}</div>` : '';
+      return `<section class="data-tab-card"><div class="data-tab-head"><div><h3>Données importées</h3><p>${escapeHtml(sheet.name)} · ${fmtNumber(sheet.rows.length)} ligne${sheet.rows.length===1?'':'s'} · ${fmtNumber(sheet.headers.length)} colonne${sheet.headers.length===1?'':'s'}</p></div><label class="search-wrap">${icon('search',13)}<input id="dataSearch" type="search" placeholder="Rechercher…" value="${escapeHtml(state.search)}" aria-label="Rechercher dans les données"></label></div>${warning}<div class="data-table-scroll"><table><thead><tr>${headers.map(h=>`<th>${escapeHtml(h.label)}</th>`).join('')}</tr></thead><tbody id="dataTableBody">${renderTableBody(sheet,rows,DATA_TAB_COL_CAP)}</tbody></table></div><div class="table-footer"><span id="dataRowCount">${fmtNumber(rows.length)} résultat${rows.length===1?'':'s'}</span><span>${state.isDemo?'Données de démonstration':'Fichier analysé temporairement'}</span></div></section>`;
     }
     function renderEditor() {
       const sheet = currentSheet();
       if (!sheet) return renderHome();
       state.stage = 'editor';
       const mode = appMode(sheet)==='form' ? 'Formulaire' : 'Tableau de bord';
-      const tabNames = [['preview','Aperçu'],['structure','Structure'],['data','Données']];
       const sheetOptions = state.sheets.map((s,i)=>`<option value="${i}" ${i===state.sheetIndex?'selected':''}>${escapeHtml(s.name)}</option>`).join('');
       let content = state.tab==='structure' ? renderStructure(sheet) : state.tab==='data' ? renderDataTab(sheet) : renderPreview(sheet);
       const warning = state.warnings.length ? `<div class="privacy-banner">${icon('spark',14)}<span>${state.warnings.map(escapeHtml).join(' ')}</span></div>` : '';
-      screen.innerHTML = `<div class="builder-head"><div><button class="back-link" data-action="home">${icon('arrow',13)} Retour à mes applications</button><div class="builder-title"><span class="eyebrow"><span class="dot"></span> APPLICATION GÉNÉRÉE AUTOMATIQUEMENT</span><h1><input id="appTitleInput" class="title-edit" value="${escapeHtml(sheetTitle(sheet))}" aria-label="Nom de l’application" maxlength="70"></h1><p>${escapeHtml(state.fileName || 'Exemple de démonstration')} · ${fmtNumber(sheet.rows.length)} enregistrements · ${fmtNumber(sheet.headers.length)} champs</p><div class="builder-meta"><span class="meta-dot"></span>${mode} détecté <span>·</span>${state.isDemo?'Données de démo':'Fichier analysé temporairement'}</div></div></div><div class="builder-actions"><button class="btn btn-light" data-action="export">${icon('download',13)}Exporter CSV</button><button class="btn btn-primary" data-action="publish">${icon('spark',13)}Publier</button></div></div>
-        <div class="builder-toolbar"><label class="sheet-select-wrap">${icon('layers',14)} Feuille<select id="sheetSelect" aria-label="Choisir une feuille">${sheetOptions}</select></label><div class="tab-list" role="tablist" aria-label="Éditeur"><button class="tab-button ${state.tab==='preview'?'active':''}" data-action="tab" data-tab="preview" role="tab" aria-selected="${state.tab==='preview'}">Aperçu</button><button class="tab-button ${state.tab==='structure'?'active':''}" data-action="tab" data-tab="structure" role="tab" aria-selected="${state.tab==='structure'}">Structure</button><button class="tab-button ${state.tab==='data'?'active':''}" data-action="tab" data-tab="data" role="tab" aria-selected="${state.tab==='data'}">Données</button></div><span class="toolbar-status"><i class="auto-dot"></i>Détection automatique · ${mode}</span></div>
+      screen.innerHTML = `<div class="builder-head"><div><button class="back-link" data-action="home">${icon('arrowLeft',13)} Retour à mes applications</button><div class="builder-title"><span class="eyebrow"><span class="dot"></span> APPLICATION GÉNÉRÉE AUTOMATIQUEMENT</span><h1><input id="appTitleInput" class="title-edit" value="${escapeHtml(sheetTitle(sheet))}" aria-label="Nom de l’application" maxlength="70"></h1><p>${escapeHtml(state.fileName || 'Exemple de démonstration')} · ${fmtNumber(sheet.rows.length)} enregistrements · ${fmtNumber(sheet.headers.length)} champs</p><div class="builder-meta"><span class="meta-dot"></span>${mode} détecté <span>·</span>${state.isDemo?'Données de démo':'Fichier analysé temporairement'}</div></div></div><div class="builder-actions"><button class="btn btn-light" data-action="export">${icon('download',13)}Exporter CSV</button><button class="btn btn-primary" data-action="publish">${icon('spark',13)}Publier</button></div></div>
+        <div class="builder-toolbar"><label class="sheet-select-wrap">${icon('layers',14)} Feuille<select id="sheetSelect" aria-label="Choisir une feuille">${sheetOptions}</select></label><div class="tab-list" role="tablist" aria-label="Éditeur"><button class="tab-button ${state.tab==='preview'?'active':''}" data-action="tab" data-tab="preview" role="tab" aria-selected="${state.tab==='preview'}">Aperçu</button><button class="tab-button ${state.tab==='structure'?'active':''}" data-action="tab" data-tab="structure" role="tab" aria-selected="${state.tab==='structure'}">Structure</button><button class="tab-button ${state.tab==='data'?'active':''}" data-action="tab" data-tab="data" role="tab" aria-selected="${state.tab==='data'}">Données</button></div><div class="toolbar-right"><div class="mode-switch" role="group" aria-label="Type d’application"><button class="${appMode(sheet)==='dashboard'?'active':''}" data-action="mode" data-mode="dashboard" aria-pressed="${appMode(sheet)==='dashboard'}" title="Montrer un tableau de bord">Tableau de bord</button><button class="${appMode(sheet)==='form'?'active':''}" data-action="mode" data-mode="form" aria-pressed="${appMode(sheet)==='form'}" title="Montrer un formulaire de saisie">Formulaire</button></div><span class="toolbar-status"><i class="auto-dot"></i>${sheet.viewMode ? 'Mode choisi' : 'Détection automatique'} · ${mode}</span></div></div>
         <div class="privacy-banner">${icon('lock',14)}<span><strong>Aperçu de prototype :</strong> votre fichier est analysé temporairement pour créer cette vue. Il n’est pas conservé. Les comptes, sauvegarde des projets et publication par URL seront à connecter pour une version de production.</span></div>${warning}<div id="editorContent">${content}</div><div class="screen-note">DBApp Studio · prototype de validation · les macros ne sont pas exécutées et les calculs du classeur ne sont pas recalculés.</div>`;
       const titleInput = document.getElementById('appTitleInput');
-      titleInput.addEventListener('input', () => { state.titleOverride = titleInput.value; const names = screen.querySelectorAll('.gen-brand > span:last-child, .gen-title-row h2'); names.forEach(n=>n.textContent = titleInput.value || 'Ma nouvelle application'); });
+      if (titleInput) {
+        const syncTitle = () => {
+          state.titleOverride = titleInput.value;
+          const shown = titleInput.value.trim() || 'Ma nouvelle application';
+          const names = screen.querySelectorAll('.gen-brand > span:last-child, .gen-title-row h2');
+          names.forEach(n => { n.textContent = shown; });
+        };
+        titleInput.addEventListener('input', syncTitle);
+        titleInput.addEventListener('blur', () => {
+          if (!titleInput.value.trim()) {
+            titleInput.value = 'Ma nouvelle application';
+            state.titleOverride = '';
+            syncTitle();
+          }
+        });
+        titleInput.addEventListener('keydown', event => {
+          if (event.key === 'Enter') { event.preventDefault(); titleInput.blur(); }
+        });
+      }
       const searchInput = document.getElementById('tableSearch') || document.getElementById('dataSearch');
-      if (searchInput) searchInput.addEventListener('input', event => {
-        state.search = event.target.value;
-        updateVisibleTable(sheet);
-      });
+      if (searchInput) {
+        searchInput.addEventListener('input', event => {
+          state.search = event.target.value;
+          updateVisibleTable(sheet);
+          // Keep the count in the "Données" tab in sync when typing in the preview tab.
+          const other = document.getElementById('tableSearch') === event.target ? document.getElementById('dataSearch') : document.getElementById('tableSearch');
+          if (other && other !== event.target) other.value = event.target.value;
+        });
+      }
       const filterSelect = document.getElementById('categoryFilter');
       if (filterSelect) filterSelect.addEventListener('change', event => {
         const group = getCategoryHeader(sheet);
         state.filterKey = event.target.value && group ? group.key : '';
         state.filterValue = event.target.value;
         renderEditor();
+        const next = document.getElementById('categoryFilter');
+        if (next) next.focus({ preventScroll: true });
       });
       const form = document.getElementById('dynamicForm');
       if (form) form.addEventListener('submit', submitForm);
       if (window.innerWidth <= 640) document.body.classList.remove('sidebar-open');
+      syncChrome();
     }
     function updateVisibleTable(sheet) {
       const rows = filteredRows(sheet);
       const previewBody = document.getElementById('previewTableBody');
       const dataBody = document.getElementById('dataTableBody');
       if (previewBody) previewBody.innerHTML = renderTableBody(sheet,rows,6);
-      if (dataBody) dataBody.innerHTML = renderTableBody(sheet,rows,18);
-      const text = `${fmtNumber(rows.length)} résultat${rows.length===1?'':'s'}${state.filterValue?` · ${escapeHtml(state.filterValue)}`:''}`;
+      if (dataBody) dataBody.innerHTML = renderTableBody(sheet,rows,DATA_TAB_COL_CAP);
+      const filter = activeFilter(sheet);
+      const text = `${fmtNumber(rows.length)} résultat${rows.length===1?'':'s'}${filter?` · ${escapeHtml(filter.label)} : ${escapeHtml(filter.value)}`:''}${state.search.trim()?` · recherche « ${escapeHtml(state.search.trim())} »`:''}`;
       const previewCount = document.getElementById('rowCountText');
       const dataCount = document.getElementById('dataRowCount');
       if (previewCount) previewCount.innerHTML = text;
@@ -794,47 +961,126 @@
     function submitForm(event) {
       event.preventDefault();
       const sheet = currentSheet();
+      if (!sheet) return;
       const form = event.currentTarget;
+      // Let the browser report missing required fields before we read values.
+      if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
       const formData = new FormData(form);
       const row = {};
-      sheet.headers.forEach(h=>{
+      let invalidNumber = null;
+      sheet.headers.forEach(h => {
         const raw = String(formData.get(h.key) ?? '').trim();
-        if (h.type === 'number' && raw !== '') row[h.key] = Number(raw);
-        else row[h.key] = raw;
+        if (h.type === 'number' && raw !== '') {
+          const parsed = numericValue(raw);
+          if (parsed === null) { invalidNumber = h.label; row[h.key] = raw; }
+          else row[h.key] = parsed;
+        } else {
+          row[h.key] = raw;
+        }
       });
+      if (invalidNumber) {
+        notify(`« ${invalidNumber} » doit contenir un nombre valide.`, 'error');
+        return;
+      }
       sheet.rows.unshift(row);
       sheet.rowCount = sheet.rows.length;
-      if (sheet.rows.length >= 3) sheet.mode = 'dashboard';
+      sheet.sessionCount = (sheet.sessionCount || 0) + 1;
       state.search = '';
       notify('Réponse ajoutée à l’aperçu. Elle reste dans cette session.');
       renderEditor();
+      // Keep the user on the form so several entries can be tested quickly.
+      if (state.tab === 'preview') {
+        const nextForm = document.getElementById('dynamicForm');
+        if (nextForm) {
+          nextForm.reset();
+          const firstInput = nextForm.querySelector('input, select, textarea');
+          if (firstInput) firstInput.focus();
+        }
+      }
+    }
+    function syncChrome() {
+      const badge = document.querySelector('.nav-badge');
+      if (badge) badge.textContent = state.sheets.length ? '1' : '0';
+      const navHome = document.querySelector('.nav-item[data-action="home"]');
+      const navDemo = document.querySelector('.nav-item[data-action="demo"]');
+      if (navHome && navDemo) {
+        const isDemoView = state.stage === 'editor' && state.isDemo;
+        const isHome = state.stage === 'home';
+        navHome.classList.toggle('active', isHome);
+        navDemo.classList.toggle('active', isDemoView);
+        navHome.toggleAttribute('aria-current', isHome);
+        navDemo.toggleAttribute('aria-current', isDemoView);
+        if (isHome) navHome.setAttribute('aria-current', 'page');
+        if (isDemoView) navDemo.setAttribute('aria-current', 'page');
+      }
+      const crumb = document.querySelector('.topbar .crumb');
+      if (crumb) {
+        const label = state.stage === 'home' ? 'Mes applications'
+          : (state.isDemo ? 'Application démo' : 'Éditeur d’application');
+        crumb.innerHTML = `<strong>DBApp Studio</strong><span class="crumb-sep">/</span>${escapeHtml(label)}`;
+      }
+      document.title = state.stage === 'home'
+        ? 'DBApp Studio — Vos fichiers deviennent des applications'
+        : `${sheetTitle() || 'Application'} · DBApp Studio`;
     }
     function renderHome() {
       state.stage = 'home';
       screen.innerHTML = `<section class="welcome-head"><div><span class="eyebrow"><span class="dot"></span> DBAPP STUDIO · CRÉATION RAPIDE</span><h1>Un tableur. <span>Une belle app.</span></h1><p>Importez un fichier Excel ou CSV : DBApp repère les colonnes, comprend la structure et prépare une interface interactive automatiquement.</p></div><button class="text-button" data-action="help">Comment ça marche ? ${icon('arrow',13)}</button></section>
         <div class="creation-grid"><section class="upload-card"><div class="card-heading"><div><span class="eyebrow">01 · PARTIR DE VOTRE FICHIER</span><h2>Créez votre première application</h2><p>Excel ou CSV — vous pourrez vérifier et ajuster l’aperçu avant de continuer.</p></div><div class="card-icon">${icon('file',18)}</div></div>
-          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Déposer ou choisir un fichier Excel ou CSV"><div class="upload-symbol">${icon('upload',23)}</div><h3>Glissez votre fichier ici</h3><p>ou choisissez un fichier sur votre appareil</p><div class="button-row"><button class="btn btn-primary" data-action="pick-file">Choisir mon fichier ${icon('arrow',12)}</button><button class="btn btn-light" data-action="demo">Essayer avec la démo</button></div><input id="dropInput" class="visually-hidden" type="file" accept=".xlsx,.csv"></div>
+          <div class="dropzone" id="dropzone" aria-label="Déposer ou choisir un fichier Excel ou CSV"><div class="upload-symbol">${icon('upload',23)}</div><h3>Glissez votre fichier ici</h3><p>ou choisissez un fichier sur votre appareil</p><div class="button-row"><button class="btn btn-primary" data-action="pick-file" aria-describedby="dropHelp">Choisir mon fichier ${icon('arrow',12)}</button><button class="btn btn-light" data-action="demo">Essayer avec la démo</button></div><p id="dropHelp" class="visually-hidden">Formats acceptés : XLSX et CSV, jusqu’à 12 Mo.</p></div>
           <div class="drop-foot"><span>${icon('checkCircle',12)} XLSX et CSV · jusqu’à 12 Mo</span><span>${icon('lock',12)} Analyse temporaire</span></div>
         </section><aside class="journey-card"><span class="eyebrow">SIMPLE COMME BONJOUR</span><h2>De votre fichier à une mini-app en 3 étapes.</h2><div class="steps"><div class="step"><span class="step-num">01</span><div><strong>Importez</strong><small>Choisissez une feuille Excel ou un fichier CSV.</small></div></div><div class="step"><span class="step-num">02</span><div><strong>Laissez DBApp analyser</strong><small>Les colonnes et types sont détectés automatiquement.</small></div></div><div class="step"><span class="step-num">03</span><div><strong>Prévisualisez et ajustez</strong><small>Explorez le tableau de bord ou le formulaire proposé.</small></div></div></div><div class="journey-note">${icon('shield',14)} Vos fichiers restent temporaires dans ce prototype. Rien n’est enregistré après l’analyse.</div></aside></div>
         <div class="below-grid"><section class="recent-card"><div class="section-head"><div><h2>Essayez DBApp sans importer de fichier</h2><p>Parcourez un exemple interactif, avec des données fictives.</p></div><span class="count-pill">EXEMPLE</span></div><div class="demo-project"><div class="project-icon">${icon('chart',17)}</div><div class="project-info"><strong>Suivi des ventes</strong><small>Tableau de bord · 16 lignes · données de démonstration</small></div><button class="btn btn-quiet" data-action="demo">Ouvrir l’aperçu ${icon('arrow',11)}</button></div></section><aside class="feature-strip"><h3>Conçu pour vos fichiers du quotidien</h3><div class="feature-points"><div class="feature-point">${icon('checkCircle',12)} Analyse XLSX et CSV</div><div class="feature-point">${icon('checkCircle',12)} Formulaire ou dashboard automatique</div><div class="feature-point">${icon('checkCircle',12)} Aperçu adapté au mobile</div></div></aside></div>
         <footer class="page-footer"><span>DadeBureautikApp · DBApp</span><span>Prototype de validation · Côte d’Ivoire / Afrique francophone</span></footer>`;
       const dropzone = document.getElementById('dropzone');
-      const dropInput = document.getElementById('dropInput');
       if (dropzone) {
         dropzone.addEventListener('click', event => { if (!event.target.closest('button')) fileInput.click(); });
-        dropzone.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); fileInput.click(); } });
-        dropzone.addEventListener('dragover', event => { event.preventDefault(); dropzone.classList.add('drag-over'); });
-        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
-        dropzone.addEventListener('drop', event => { event.preventDefault(); dropzone.classList.remove('drag-over'); if (event.dataTransfer.files[0]) analyzeFile(event.dataTransfer.files[0]); });
+        (['dragenter', 'dragover']).forEach(type => dropzone.addEventListener(type, event => {
+          event.preventDefault();
+          if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+          dropzone.classList.add('drag-over');
+        }));
+        dropzone.addEventListener('dragleave', event => {
+          if (!dropzone.contains(event.relatedTarget)) dropzone.classList.remove('drag-over');
+        });
+        dropzone.addEventListener('drop', event => {
+          event.preventDefault();
+          dropzone.classList.remove('drag-over');
+          const files = event.dataTransfer?.files;
+          if (files && files.length) {
+            if (files.length > 1) notify('Un seul fichier est analysé à la fois : le premier a été retenu.');
+            analyzeFile(files[0]);
+          }
+        });
       }
-      if (dropInput) dropInput.addEventListener('change', event => { const file = event.target.files[0]; if (file) analyzeFile(file); });
       if (window.innerWidth <= 640) document.body.classList.remove('sidebar-open');
+      syncChrome();
     }
+    // Page-wide drop support, registered once (ignore drops handled by the zone).
+    window.addEventListener('dragover', event => {
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+    });
+    window.addEventListener('drop', event => {
+      const dropzone = document.getElementById('dropzone');
+      if (dropzone && (event.target === dropzone || dropzone.contains(event.target))) return;
+      event.preventDefault();
+      const files = event.dataTransfer?.files;
+      if (files && files.length) analyzeFile(files[0]);
+    });
     function openDemo() {
+      resetAppState();
       state.fileName = 'suivi_ventes_demo.xlsx';
       state.fileFormat = 'XLSX';
       state.isDemo = true;
-      state.warnings = [];
+      const rows = demoSeed.map(line=>Object.fromEntries(demoHeaders.map((h,i)=>[h.key,line[i]])));
+      state.sheets = [{
+        name:'Ventes', headers:demoHeaders, rows, rowCount:rows.length,
+        mode:'dashboard', truncated:false, columnsTruncated:false, sessionCount:0
+      }];
+      renderEditor();
+    }
+    function resetAppState() {
+      state.sheets = [];
       state.sheetIndex = 0;
       state.tab = 'preview';
       state.search = '';
@@ -842,15 +1088,16 @@
       state.filterValue = '';
       state.titleOverride = '';
       state.accent = '#22c7d9';
-      const rows = demoSeed.map(line=>Object.fromEntries(demoHeaders.map((h,i)=>[h.key,line[i]])));
-      state.sheets = [{name:'Ventes',headers:demoHeaders,rows,rowCount:rows.length,mode:'dashboard',truncated:false}];
-      renderEditor();
+      state.warnings = [];
     }
     async function analyzeFile(file) {
-      const ext = file.name.split('.').pop().toLowerCase();
+      if (!file) return;
+      const ext = String(file.name || '').split('.').pop().toLowerCase();
       if (!['xlsx','csv'].includes(ext)) { notify('Choisissez un fichier .xlsx ou .csv.', 'error'); return; }
       if (file.size > 12 * 1024 * 1024) { notify('Le fichier dépasse la limite de 12 Mo.', 'error'); return; }
       if (!file.size) { notify('Ce fichier est vide.', 'error'); return; }
+      if (state.pendingResponses > 0) { notify('Une analyse est déjà en cours, patientez un instant.', 'error'); return; }
+      state.pendingResponses++;
       showBusy(true, 'Lecture du fichier et repérage des feuilles, colonnes et types.');
       try {
         const response = await fetch('/api/analyze', {
@@ -858,25 +1105,32 @@
           headers: {'Content-Type': ext==='csv' ? 'text/csv' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'X-File-Name': encodeURIComponent(file.name)},
           body: file
         });
-        const result = await response.json();
+        let result;
+        try {
+          result = await response.json();
+        } catch (parseError) {
+          throw new Error(response.ok ? 'Réponse illisible du serveur.' : 'Le serveur a renvoyé une erreur inattendue.');
+        }
         if (!response.ok) throw new Error(result.error || 'Le fichier n’a pas pu être analysé.');
+        if (!Array.isArray(result.sheets) || !result.sheets.length) {
+          throw new Error('Aucune feuille exploitable n’a été trouvée dans ce fichier.');
+        }
+        resetAppState();
         state.fileName = result.fileName || file.name;
         state.fileFormat = result.format || ext.toUpperCase();
-        state.sheets = result.sheets || [];
-        state.warnings = result.warnings || [];
-        state.sheetIndex = 0;
-        state.tab = 'preview';
-        state.search = '';
-        state.filterKey = '';
-        state.filterValue = '';
-        state.titleOverride = '';
-        state.accent = '#22c7d9';
+        state.sheets = result.sheets;
+        state.warnings = Array.isArray(result.warnings) ? result.warnings : [];
         state.isDemo = false;
         renderEditor();
         notify(`Structure détectée : ${state.sheets.length} feuille${state.sheets.length>1?'s':''} prête${state.sheets.length>1?'s':''} à prévisualiser.`);
       } catch (error) {
-        notify(error.message || 'Une erreur est survenue pendant l’analyse.', 'error');
+        const isNetworkError = error instanceof TypeError || error?.name === 'TypeError' || /fetch|network/i.test(error?.message || '');
+        const message = isNetworkError
+          ? 'Impossible de joindre le serveur d’analyse. Vérifiez que l’application est démarrée, puis réessayez.'
+          : (error?.message || 'Une erreur est survenue pendant l’analyse.');
+        notify(message, 'error');
       } finally {
+        state.pendingResponses = Math.max(0, state.pendingResponses - 1);
         showBusy(false);
         fileInput.value = '';
       }
@@ -906,24 +1160,43 @@
         points:['Aucun lien public n’est créé dans ce prototype.','Le fichier importé n’est pas conservé après l’analyse.','La prochaine étape produit est de connecter authentification, sauvegarde et publication.'],
         button:'Continuer à explorer'
       };
-      modalRoot.innerHTML = `<div class="modal-backdrop" data-action="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><span class="modal-icon">${icon(content.icon,17)}</span><button class="modal-close" data-action="close-modal" aria-label="Fermer">${icon('x',14)}</button></div><h2 id="modalTitle">${escapeHtml(content.title)}</h2><p>${escapeHtml(content.text)}</p><div class="modal-list">${content.points.map(point=>`<span>${icon('checkCircle',12)}${escapeHtml(point)}</span>`).join('')}</div><div class="modal-actions"><button class="btn btn-primary" data-action="close-modal">${escapeHtml(content.button)}</button></div></section></div>`;
+      state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      modalRoot.innerHTML = `<div class="modal-backdrop" data-action="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><div class="modal-head"><span class="modal-icon">${icon(content.icon,17)}</span><button class="modal-close" data-action="close-modal" aria-label="Fermer">${icon('x',14)}</button></div><h2 id="modalTitle">${escapeHtml(content.title)}</h2><p>${escapeHtml(content.text)}</p><div class="modal-list">${content.points.map(point=>`<span>${icon('checkCircle',12)}${escapeHtml(point)}</span>`).join('')}</div><div class="modal-actions"><button class="btn btn-primary" data-action="close-modal">${escapeHtml(content.button)}</button></div></section></div>`;
       const dialog = modalRoot.querySelector('.modal');
-      if (dialog) dialog.focus();
+      if (dialog) {
+        const primary = dialog.querySelector('.modal-actions .btn');
+        (primary || dialog).focus({ preventScroll: true });
+      }
+    }
+    function closeModal() {
+      modalRoot.innerHTML = '';
+      const previous = state.lastFocused;
+      state.lastFocused = null;
+      if (previous && document.contains(previous) && typeof previous.focus === 'function') {
+        previous.focus({ preventScroll: true });
+      }
     }
 
     document.addEventListener('click', event => {
       const actionEl = event.target.closest('[data-action]');
       if (!actionEl) return;
       const action = actionEl.dataset.action;
-      if (action === 'home') { state.search=''; state.filterKey=''; state.filterValue=''; renderHome(); document.body.classList.remove('sidebar-open'); }
+      if (action === 'home') { state.search=''; state.filterKey=''; state.filterValue=''; renderHome(); document.body.classList.remove('sidebar-open'); syncSidebar(); }
       if (action === 'pick-file') fileInput.click();
-      if (action === 'demo') { openDemo(); document.body.classList.remove('sidebar-open'); }
-      if (action === 'help') showModal('help');
+      if (action === 'demo') { openDemo(); document.body.classList.remove('sidebar-open'); syncSidebar(); }
+      if (action === 'help') { showModal('help'); document.body.classList.remove('sidebar-open'); syncSidebar(); }
       if (action === 'publish') showModal('publish');
-      if (action === 'close-modal') modalRoot.innerHTML = '';
-      if (action === 'modal-backdrop' && event.target === actionEl) modalRoot.innerHTML = '';
+      if (action === 'close-modal') closeModal();
+      if (action === 'modal-backdrop' && event.target === actionEl) closeModal();
       if (action === 'export') exportCsv();
-      if (action === 'menu') document.body.classList.toggle('sidebar-open');
+      if (action === 'menu') {
+        const open = document.body.classList.toggle('sidebar-open');
+        const menuButton = document.querySelector('.mobile-menu');
+        if (menuButton) {
+          menuButton.setAttribute('aria-expanded', String(open));
+          menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        }
+      }
       if (action === 'tab') { state.tab = actionEl.dataset.tab; state.search=''; renderEditor(); }
       if (action === 'chart-filter') {
         const key = actionEl.dataset.key, value = actionEl.dataset.value;
@@ -932,19 +1205,65 @@
         renderEditor();
       }
       if (action === 'clear-filter') { state.filterKey=''; state.filterValue=''; renderEditor(); }
+      if (action === 'mode') {
+        const sheet = currentSheet();
+        if (sheet) {
+          sheet.viewMode = actionEl.dataset.mode;
+          if (state.tab !== 'preview') state.tab = 'preview';
+          state.search='';
+          renderEditor();
+        }
+      }
       if (action === 'theme') { state.accent=actionEl.dataset.color; renderEditor(); }
     });
     document.addEventListener('change', event => {
       if (event.target.id === 'fileInput') { const file=event.target.files[0]; if (file) analyzeFile(file); }
-      if (event.target.id === 'sheetSelect') { state.sheetIndex=Number(event.target.value)||0; state.search=''; state.filterKey=''; state.filterValue=''; state.titleOverride=''; renderEditor(); }
+      if (event.target.id === 'sheetSelect') {
+        state.sheetIndex = Math.min(Math.max(Number(event.target.value) || 0, 0), state.sheets.length - 1);
+        state.search=''; state.filterKey=''; state.filterValue='';
+        renderEditor();
+      }
     });
+    function syncSidebar() {
+      const open = document.body.classList.contains('sidebar-open');
+      const menuButton = document.querySelector('.mobile-menu');
+      if (menuButton) {
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      }
+    }
     document.addEventListener('click', event => {
       if (document.body.classList.contains('sidebar-open') && !event.target.closest('.sidebar') && !event.target.closest('.mobile-menu')) {
         document.body.classList.remove('sidebar-open');
+        syncSidebar();
       }
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') { modalRoot.innerHTML=''; document.body.classList.remove('sidebar-open'); }
+      if (event.key === 'Escape') {
+        if (modalRoot.innerHTML) closeModal();
+        if (document.body.classList.contains('sidebar-open')) {
+          document.body.classList.remove('sidebar-open');
+          syncSidebar();
+        }
+      }
+      if (event.key === 'Tab' && modalRoot.innerHTML) {
+        // Keep keyboard focus inside the dialog.
+        const focusables = [...modalRoot.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+          .filter(el => !el.hasAttribute('disabled'));
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        } else if (!modalRoot.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     renderHome();
