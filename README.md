@@ -37,3 +37,17 @@ Seules les 6 premières feuilles visibles sont proposées, dans la limite de 2 0
 ## Sécurité
 
 Le serveur ne sert que `index.html` et des ressources statiques explicitement autorisées : les fichiers du dépôt (`.git`, `server.py`, `requirements.txt`, `.venv`…) ne sont pas exposés.
+
+## Déploiement sur Vercel
+
+Le dépôt contient deux cibles qui partagent la même logique d'analyse (`analyzer.py`) :
+
+- `server.py` — serveur local complet (HTML + API) pour le développement ;
+- `api/analyze.py` — fonction serverless Python pour Vercel (route `POST /api/analyze`).
+
+`vercel.json` sert `index.html` en statique, installe `requirements.txt` et augmente la durée maximale de la fonction à 30 s (analyse de fichiers jusqu'à 12 Mo).
+
+```bash
+vercel            # déploiement de prévisualisation
+vercel --prod     # mise en production
+```
